@@ -1,0 +1,6 @@
+{
+  "name": "The Giant That Fooled America",
+  "description": "Animated 9:16 short about the 1869 Cardiff Giant hoax built with Three.js, React Three Fiber, and Remotion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
