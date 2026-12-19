@@ -41,11 +41,124 @@ interface ReelConfig {
   renderCmd: string;
   outputMp4: string;
   workflowName: string;
+  workers: number;
   audioPathLabel: string;
   beats: Beat[];
 }
 
 const REELS: ReelConfig[] = [
+  {
+    id: 'traffic-light',
+    label: '04 · Traffic Light',
+    brand: 'Morgan 1923 Reel',
+    metaTag: 'Reel 04',
+    title: 'Why Yellow Traffic Lights Exist',
+    summary:
+      'A tighter 33-second high-conflict loop experiment: early traffic signals snapped straight from GO to instant STOP until Garrett Morgan watched a crash and added a glowing yellow pause—selling the patent to General Electric for $40,000.',
+    totalSeconds: 32.89,
+    totalFrames: 987,
+    wordCount: 111,
+    audioSrc: '/audio/traffic_light_sfx_bed.mp3',
+    audioDownloadName: '04_traffic_light_bed.mp3',
+    renderCmd: 'cd animated-shorts-kit/code && ./render_traffic_light.sh',
+    outputMp4: '04_traffic_light_v1.mp4',
+    workflowName: 'render-traffic-light.yml',
+    workers: 5,
+    audioPathLabel: 'animated-shorts-kit/code/public/04_traffic_light_bed.mp3',
+    beats: [
+      {
+        id: 'hook',
+        index: '01',
+        title: 'Crash In The Intersection',
+        startSec: 0.15,
+        endSec: 4.07,
+        frame: 65,
+        still: '/stills_traffic_light/hook.jpg',
+        camera: 'FS -> MS crash arc',
+        lighting: 'Crisp Street Daylight',
+        narration:
+          "Two cars slammed right into a horse cart—and the cop standing in the street couldn't stop it.",
+      },
+      {
+        id: 'chaos',
+        index: '02',
+        title: 'GO To Instant STOP',
+        startSec: 4.07,
+        endSec: 8.71,
+        frame: 195,
+        still: '/stills_traffic_light/chaos.jpg',
+        camera: 'FS -> FS pull-push',
+        lighting: 'Crisp Street Daylight',
+        narration:
+          'Back then, traffic signals only had two settings: GO, and instant STOP. Zero warning.',
+      },
+      {
+        id: 'panic',
+        index: '03',
+        title: 'Horns Screamed',
+        startSec: 8.71,
+        endSec: 14.58,
+        frame: 350,
+        still: '/stills_traffic_light/panic.jpg',
+        camera: 'FS -> MS panic arc',
+        lighting: 'Crisp Street Daylight',
+        narration:
+          'The second it flipped, drivers hit the gas into oncoming bumpers. Horns screamed. People jumped for the curb.',
+      },
+      {
+        id: 'build',
+        index: '04',
+        title: 'Building A Third Position',
+        startSec: 14.58,
+        endSec: 20.22,
+        frame: 530,
+        still: '/stills_traffic_light/build.jpg',
+        camera: 'MS -> MS workshop dolly',
+        lighting: 'Workshop Lamp Pool',
+        narration:
+          'Garrett Morgan watched that crash and ran straight to his workshop to build a third position—one glowing pause right in the middle.',
+      },
+      {
+        id: 'turn',
+        index: '05',
+        title: 'The Glowing Yellow Pause',
+        startSec: 20.22,
+        endSec: 24.23,
+        frame: 675,
+        still: '/stills_traffic_light/turn.jpg',
+        camera: 'MS -> MS workshop dolly',
+        lighting: 'Workshop Signal Bloom',
+        narration:
+          'Red meant stop. Green meant go. And yellow meant clear the box before someone dies.',
+      },
+      {
+        id: 'boom',
+        index: '06',
+        title: '$40,000 From GE',
+        startSec: 24.23,
+        endSec: 29.66,
+        frame: 815,
+        still: '/stills_traffic_light/boom.jpg',
+        camera: 'FS -> FS pull-push',
+        lighting: 'Bright Street Daylight',
+        narration:
+          'Cities bought it fast. Even General Electric paid forty thousand dollars—and crashes plunged overnight.',
+      },
+      {
+        id: 'loop',
+        index: '07',
+        title: 'Seamless 1923 Loop',
+        startSec: 29.66,
+        endSec: 32.89,
+        frame: 945,
+        still: '/stills_traffic_light/loop.jpg',
+        camera: 'MS golden-hour push',
+        lighting: 'Golden Hour Resolution',
+        narration:
+          "You made it through today's intersection alive because back in 1923—",
+      },
+    ],
+  },
   {
     id: 'sliced-bread',
     label: '03 · Sliced Bread',
@@ -62,6 +175,7 @@ const REELS: ReelConfig[] = [
     renderCmd: 'cd animated-shorts-kit/code && ./render_sliced_bread.sh',
     outputMp4: '03_sliced_bread_v1.mp4',
     workflowName: 'render-sliced-bread.yml',
+    workers: 8,
     audioPathLabel: 'animated-shorts-kit/code/public/03_sliced_bread_bed.mp3',
     beats: [
       {
@@ -186,6 +300,7 @@ const REELS: ReelConfig[] = [
     renderCmd: 'cd animated-shorts-kit/code && ./render_self_serve.sh',
     outputMp4: '02_self_serve_grocery_v1.mp4',
     workflowName: 'render-self-serve.yml',
+    workers: 8,
     audioPathLabel: 'animated-shorts-kit/code/public/02_self_serve_grocery_bed.mp3',
     beats: [
       {
@@ -641,7 +756,7 @@ export default function App() {
                 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141413]"
                 style={{ fontFamily: "'Fraunces', Georgia, serif" }}
               >
-                Eight-Beat Storyboard
+                {BEATS.length}-Beat Storyboard
               </h2>
               <p className="text-sm text-[#57554E]">
                 Every hero frame rendered via <span className="font-mono">REMOTION_LOOK=full</span> and verified against
@@ -649,7 +764,7 @@ export default function App() {
               </p>
             </div>
             <span className="text-xs font-mono tabular-nums text-[#6B6860]">
-              8 Hero Stills · 1080x1920 Target
+              {BEATS.length} Hero Stills · 1080x1920 Target
             </span>
           </div>
 
@@ -752,7 +867,7 @@ export default function App() {
               </h2>
               <p className="text-sm leading-relaxed text-[#4A4842]">
                 Run the local full-HD pipeline under <span className="font-mono text-xs">REMOTION_LOOK=full</span> or
-                dispatch the 8-chunk GitHub Actions workflow to compile{' '}
+                dispatch the {reel.workers}-chunk GitHub Actions workflow to compile{' '}
                 <span className="font-mono text-xs">{reel.outputMp4}</span> directly into GitHub Releases.
               </p>
 
@@ -771,7 +886,7 @@ export default function App() {
             </div>
 
             <div className="border-t border-[#E5E4DE] pt-4 text-xs text-[#6B6860] space-y-1">
-              <div>Workflow: {reel.workflowName} (8 parallel workers + FFmpeg audio merge)</div>
+              <div>Workflow: {reel.workflowName} ({reel.workers} parallel workers + FFmpeg audio merge)</div>
               <div>Audio Track: {reel.audioPathLabel}</div>
             </div>
           </div>
