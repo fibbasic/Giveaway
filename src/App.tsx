@@ -26,118 +26,275 @@ interface Beat {
   narration: string;
 }
 
-const TOTAL_SECONDS = 53.16;
-const TOTAL_FRAMES = 1595;
+interface ReelConfig {
+  id: string;
+  label: string;
+  brand: string;
+  metaTag: string;
+  title: string;
+  summary: string;
+  totalSeconds: number;
+  totalFrames: number;
+  wordCount: number;
+  audioSrc: string;
+  audioDownloadName: string;
+  renderCmd: string;
+  outputMp4: string;
+  workflowName: string;
+  audioPathLabel: string;
+  beats: Beat[];
+}
 
-const BEATS: Beat[] = [
+const REELS: ReelConfig[] = [
   {
-    id: 'hook',
-    index: '01',
-    title: 'Locked Behind The Turnstile',
-    startSec: 0.15,
-    endSec: 5.79,
-    frame: 95,
-    still: '/stills_self_serve/f0095.jpg',
-    camera: 'MS -> MCU push',
-    lighting: 'Warm Interior Daylight',
-    narration:
-      'He removed every clerk from the aisles and forced rich shoppers to grab their own groceries with a wicker basket.',
+    id: 'sliced-bread',
+    label: '03 · Sliced Bread',
+    brand: 'Rohwedder 1928 Reel',
+    metaTag: 'Reel 03',
+    title: 'The Man Bakers Called Crazy for Slicing Bread',
+    summary:
+      'In 1928, jeweler Otto Rohwedder spent sixteen years building a machine bakers swore would ruin bread—surviving a workshop fire and failed hairpin loaves before waxed paper turned his invention into an everyday phrase.',
+    totalSeconds: 49.88,
+    totalFrames: 1497,
+    wordCount: 176,
+    audioSrc: '/audio/sliced_bread_sfx_bed.mp3',
+    audioDownloadName: '03_sliced_bread_bed.mp3',
+    renderCmd: 'cd animated-shorts-kit/code && ./render_sliced_bread.sh',
+    outputMp4: '03_sliced_bread_v1.mp4',
+    workflowName: 'render-sliced-bread.yml',
+    audioPathLabel: 'animated-shorts-kit/code/public/03_sliced_bread_bed.mp3',
+    beats: [
+      {
+        id: 'hook',
+        index: '01',
+        title: 'Bakers Laugh Outside',
+        startSec: 0.15,
+        endSec: 5.25,
+        frame: 130,
+        still: '/stills_sliced_bread/hook.jpg',
+        camera: 'FS -> MS bakery arc',
+        lighting: 'Crisp Street Daylight',
+        narration:
+          'He sold his jewelry shops to build a machine that ruins bread, and every baker in town laughed at him.',
+      },
+      {
+        id: 'whole',
+        index: '02',
+        title: 'Crooked, Squished Chunks',
+        startSec: 5.25,
+        endSec: 9.61,
+        frame: 235,
+        still: '/stills_sliced_bread/whole.jpg',
+        camera: 'FS -> MS aisle arc',
+        lighting: 'Warm Grocery Interior',
+        narration:
+          'Every loaf came home whole. You sawed off crooked, squished chunks with a dull knife.',
+      },
+      {
+        id: 'mocked',
+        index: '03',
+        title: 'Stale By Dinner!',
+        startSec: 9.61,
+        endSec: 15.99,
+        frame: 415,
+        still: '/stills_sliced_bread/mocked.jpg',
+        camera: 'FS -> MS pull-push',
+        lighting: 'Crisp Street Daylight',
+        narration:
+          'So when he pitched a bread slicer, bakers slammed the door. "It\'ll go stale by dinner!" "Nobody wants a pile of crumbs!"',
+      },
+      {
+        id: 'fire',
+        index: '04',
+        title: 'The Workshop Fire',
+        startSec: 15.99,
+        endSec: 20.32,
+        frame: 545,
+        still: '/stills_sliced_bread/fire.jpg',
+        camera: 'MS -> MS dolly',
+        lighting: 'Workshop Lamp & Flame',
+        narration:
+          'Then it got worse. A fire burned down his workshop—his machine, his blueprints, all gone.',
+      },
+      {
+        id: 'pins',
+        index: '05',
+        title: 'Hairpin Loaves In The Trash',
+        startSec: 20.32,
+        endSec: 28.26,
+        frame: 805,
+        still: '/stills_sliced_bread/pins.jpg',
+        camera: 'FS -> MS aisle arc',
+        lighting: 'Warm Grocery Interior',
+        narration:
+          'Still, he started over. He even pinned the slices together with metal hairpins. Customers pulled out one pin and tossed the loaf straight in the trash.',
+      },
+      {
+        id: 'turn',
+        index: '06',
+        title: 'The Waxed-Paper Fix',
+        startSec: 28.26,
+        endSec: 34.01,
+        frame: 970,
+        still: '/stills_sliced_bread/turn.jpg',
+        camera: 'MS -> MS workshop dolly',
+        lighting: 'Workshop Lamp Pool',
+        narration:
+          'It took sixteen years to crack one tiny fix: slice the loaf, and wrap it tight in waxed paper one second later.',
+      },
+      {
+        id: 'boom',
+        index: '07',
+        title: 'Sold Out Before Lunch',
+        startSec: 34.01,
+        endSec: 42.4,
+        frame: 1160,
+        still: '/stills_sliced_bread/boom.jpg',
+        camera: 'FS -> FS sidewalk crowd',
+        lighting: 'Bright Morning Street',
+        narration:
+          'One bakery finally tried it. They sold out before lunch. First one neighbor lined up. Then the whole street. Then orders poured in from every state.',
+      },
+      {
+        id: 'karma',
+        index: '08',
+        title: 'Best Thing Since Sliced Bread',
+        startSec: 42.4,
+        endSec: 49.88,
+        frame: 1460,
+        still: '/stills_sliced_bread/karma.jpg',
+        camera: 'MS -> MS pull-push',
+        lighting: 'Golden Hour Resolution',
+        narration:
+          'You see, the bakers who laughed didn\'t just beg to buy his machine—they gave us the phrase we still use for every great idea: the best thing since sliced bread.',
+      },
+    ],
   },
   {
-    id: 'oldway',
-    index: '02',
-    title: 'One Counter, Endless Waiting',
-    startSec: 5.79,
-    endSec: 13.13,
-    frame: 285,
-    still: '/stills_self_serve/f0285.jpg',
-    camera: 'FS -> MS counter lane',
-    lighting: 'Warm Store Key',
-    narration:
-      'At any corner grocery, you stood at the front counter reading off a shopping list while one overworked clerk ran around fetching every can.',
-  },
-  {
-    id: 'mocked',
-    index: '03',
-    title: 'Rivals Laugh Outside',
-    startSec: 13.13,
-    endSec: 19.86,
-    frame: 520,
-    still: '/stills_self_serve/f0520.jpg',
-    camera: 'FS -> MS sidewalk arc',
-    lighting: 'Crisp Street Daylight',
-    narration:
-      'Customers tapped their shoes. Milk spoiled waiting. And every rival grocer sneered, "Nobody is hauling their own heavy cans!"',
-  },
-  {
-    id: 'build',
-    index: '04',
-    title: 'Late-Night Shelf Maze',
-    startSec: 19.86,
-    endSec: 26.65,
-    frame: 755,
-    still: '/stills_self_serve/f0755.jpg',
-    camera: 'MS -> MCU pull-push',
-    lighting: 'Workshop Lamp Pool',
-    narration:
-      'But owner Clarence Saunders stayed late inside his workshop, cleared one open maze of wooden shelves, and stacked bright labels at eye level.',
-  },
-  {
-    id: 'turn',
-    index: '05',
-    title: 'The Candy-Shop Insight',
-    startSec: 26.65,
-    endSec: 33.4,
-    frame: 915,
-    still: '/stills_self_serve/f0915.jpg',
-    camera: 'MS -> MCU aisle dolly',
-    lighting: 'Bright Grocery Interior',
-    narration:
-      'You see, a clerk only grabs what sits on your list, yet an open shelf works like a candy shop, tempting hungry hands to toss in three extra jars.',
-  },
-  {
-    id: 'test',
-    index: '06',
-    title: 'Opening Morning Crowd',
-    startSec: 33.4,
-    endSec: 40.48,
-    frame: 1135,
-    still: '/stills_self_serve/f1135.jpg',
-    camera: 'FS doorway to sidewalk',
-    lighting: 'Morning Street Fill',
-    narration:
-      'On opening morning, one curious woman grabbed a basket. Then a second followed. Soon the line wrapped past three neighboring shops.',
-  },
-  {
-    id: 'boom',
-    index: '07',
-    title: 'Twice As Fast',
-    startSec: 40.48,
-    endSec: 46.54,
-    frame: 1320,
-    still: '/stills_self_serve/f1320.jpg',
-    camera: 'FS -> MS aisle glide',
-    lighting: 'Glowing Storefront Bloom',
-    narration:
-      'While rival counters stayed empty, strangers wandered his glowing aisles piling fruits, fresh bread, and shiny cans twice as fast.',
-  },
-  {
-    id: 'karma',
-    index: '08',
-    title: 'Everyone Holds A Basket',
-    startSec: 46.54,
-    endSec: 53.16,
-    frame: 1560,
-    still: '/stills_self_serve/f1560.jpg',
-    camera: 'MS -> MCU callback',
-    lighting: 'Golden Hour Resolution',
-    narration:
-      'Within five years, over two thousand stores copied his maze, and every smug rival finally had to let customers shop themselves.',
+    id: 'self-serve',
+    label: '02 · Self-Serve Grocery',
+    brand: 'Saunders 1916 Reel',
+    metaTag: 'Reel 02',
+    title: 'The Day Groceries Went Self-Serve',
+    summary:
+      'In 1916 Memphis, grocer Clarence Saunders locked clerks behind a counter-free turnstile and handed skeptical shoppers a wicker basket. Every rival laughed—until open eye-level shelves turned errand runs into twice-as-fast impulse buying.',
+    totalSeconds: 53.16,
+    totalFrames: 1595,
+    wordCount: 177,
+    audioSrc: '/audio/self_serve_grocery_sfx_bed.mp3',
+    audioDownloadName: '02_self_serve_grocery_bed.mp3',
+    renderCmd: 'cd animated-shorts-kit/code && ./render_self_serve.sh',
+    outputMp4: '02_self_serve_grocery_v1.mp4',
+    workflowName: 'render-self-serve.yml',
+    audioPathLabel: 'animated-shorts-kit/code/public/02_self_serve_grocery_bed.mp3',
+    beats: [
+      {
+        id: 'hook',
+        index: '01',
+        title: 'Locked Behind The Turnstile',
+        startSec: 0.15,
+        endSec: 5.79,
+        frame: 95,
+        still: '/stills_self_serve/f0095.jpg',
+        camera: 'MS -> MCU push',
+        lighting: 'Warm Interior Daylight',
+        narration:
+          'He removed every clerk from the aisles and forced rich shoppers to grab their own groceries with a wicker basket.',
+      },
+      {
+        id: 'oldway',
+        index: '02',
+        title: 'One Counter, Endless Waiting',
+        startSec: 5.79,
+        endSec: 13.13,
+        frame: 285,
+        still: '/stills_self_serve/f0285.jpg',
+        camera: 'FS -> MS counter lane',
+        lighting: 'Warm Store Key',
+        narration:
+          'At any corner grocery, you stood at the front counter reading off a shopping list while one overworked clerk ran around fetching every can.',
+      },
+      {
+        id: 'mocked',
+        index: '03',
+        title: 'Rivals Laugh Outside',
+        startSec: 13.13,
+        endSec: 19.86,
+        frame: 520,
+        still: '/stills_self_serve/f0520.jpg',
+        camera: 'FS -> MS sidewalk arc',
+        lighting: 'Crisp Street Daylight',
+        narration:
+          'Customers tapped their shoes. Milk spoiled waiting. And every rival grocer sneered, "Nobody is hauling their own heavy cans!"',
+      },
+      {
+        id: 'build',
+        index: '04',
+        title: 'Late-Night Shelf Maze',
+        startSec: 19.86,
+        endSec: 26.65,
+        frame: 755,
+        still: '/stills_self_serve/f0755.jpg',
+        camera: 'MS -> MCU pull-push',
+        lighting: 'Workshop Lamp Pool',
+        narration:
+          'But owner Clarence Saunders stayed late inside his workshop, cleared one open maze of wooden shelves, and stacked bright labels at eye level.',
+      },
+      {
+        id: 'turn',
+        index: '05',
+        title: 'The Candy-Shop Insight',
+        startSec: 26.65,
+        endSec: 33.4,
+        frame: 915,
+        still: '/stills_self_serve/f0915.jpg',
+        camera: 'MS -> MCU aisle dolly',
+        lighting: 'Bright Grocery Interior',
+        narration:
+          'You see, a clerk only grabs what sits on your list, yet an open shelf works like a candy shop, tempting hungry hands to toss in three extra jars.',
+      },
+      {
+        id: 'test',
+        index: '06',
+        title: 'Opening Morning Crowd',
+        startSec: 33.4,
+        endSec: 40.48,
+        frame: 1135,
+        still: '/stills_self_serve/f1135.jpg',
+        camera: 'FS doorway to sidewalk',
+        lighting: 'Morning Street Fill',
+        narration:
+          'On opening morning, one curious woman grabbed a basket. Then a second followed. Soon the line wrapped past three neighboring shops.',
+      },
+      {
+        id: 'boom',
+        index: '07',
+        title: 'Twice As Fast',
+        startSec: 40.48,
+        endSec: 46.54,
+        frame: 1320,
+        still: '/stills_self_serve/f1320.jpg',
+        camera: 'FS -> MS aisle glide',
+        lighting: 'Glowing Storefront Bloom',
+        narration:
+          'While rival counters stayed empty, strangers wandered his glowing aisles piling fruits, fresh bread, and shiny cans twice as fast.',
+      },
+      {
+        id: 'karma',
+        index: '08',
+        title: 'Everyone Holds A Basket',
+        startSec: 46.54,
+        endSec: 53.16,
+        frame: 1560,
+        still: '/stills_self_serve/f1560.jpg',
+        camera: 'MS -> MCU callback',
+        lighting: 'Golden Hour Resolution',
+        narration:
+          'Within five years, over two thousand stores copied his maze, and every smug rival finally had to let customers shop themselves.',
+      },
+    ],
   },
 ];
-
-const RENDER_CMD = 'cd animated-shorts-kit/code && ./render_self_serve.sh';
-const VOICEOVER_SCRIPT = BEATS.map((b) => b.narration).join('\n\n');
 
 function formatTime(sec: number): string {
   const m = Math.floor(sec / 60);
@@ -146,6 +303,7 @@ function formatTime(sec: number): string {
 }
 
 export default function App() {
+  const [reelIdx, setReelIdx] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -155,7 +313,26 @@ export default function App() {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const activeBeat = BEATS[activeIndex];
+  const reel = REELS[reelIdx];
+  const BEATS = reel.beats;
+  const TOTAL_SECONDS = reel.totalSeconds;
+  const TOTAL_FRAMES = reel.totalFrames;
+  const RENDER_CMD = reel.renderCmd;
+  const VOICEOVER_SCRIPT = BEATS.map((b) => b.narration).join('\n\n');
+  const activeBeat = BEATS[activeIndex] ?? BEATS[0];
+
+  const selectReel = (nextIdx: number) => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    setPlaying(false);
+    setCurrentTime(0);
+    setActiveIndex(0);
+    setFailedImages({});
+    setReelIdx(nextIdx);
+  };
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -236,8 +413,9 @@ export default function App() {
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
     >
       <audio
+        key={reel.id}
         ref={audioRef}
-        src="/audio/self_serve_grocery_sfx_bed.mp3"
+        src={reel.audioSrc}
         preload="metadata"
         onTimeUpdate={(e) => syncBeatFromTime(e.currentTarget.currentTime)}
         onEnded={() => setPlaying(false)}
@@ -251,7 +429,7 @@ export default function App() {
             className="whitespace-nowrap shrink-0 text-lg font-bold tracking-tight text-[#141413]"
             style={{ fontFamily: "'Fraunces', Georgia, serif" }}
           >
-            Saunders 1916 Reel
+            {reel.brand}
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#57554E]">
@@ -271,8 +449,8 @@ export default function App() {
 
           <div className="shrink-0">
             <a
-              href="/audio/self_serve_grocery_sfx_bed.mp3"
-              download="02_self_serve_grocery_bed.mp3"
+              href={reel.audioSrc}
+              download={reel.audioDownloadName}
               className="inline-flex items-center gap-2 rounded-lg bg-[#141413] px-4 py-2 text-xs font-semibold text-[#FAFAF7] hover:bg-[#2C2B28] transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -287,28 +465,43 @@ export default function App() {
         <section id="preview" className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-between gap-8 py-2">
             <div className="space-y-5">
+              <div className="flex flex-wrap items-center gap-2">
+                {REELS.map((r, i) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => selectReel(i)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
+                      i === reelIdx
+                        ? 'bg-[#141413] text-[#FAFAF7] border-[#141413]'
+                        : 'bg-white text-[#4A4842] border-[#E5E4DE] hover:border-[#C5C3BA]'
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[#6B6860]">
-                <span>Reel 02</span>
+                <span>{reel.metaTag}</span>
                 <span aria-hidden="true">·</span>
                 <span>9:16 Portrait</span>
                 <span aria-hidden="true">·</span>
                 <span>Full Premium Light</span>
                 <span aria-hidden="true">·</span>
-                <span className="tabular-nums">1,595 Frames / 53.16s</span>
+                <span className="tabular-nums">
+                  {TOTAL_FRAMES.toLocaleString()} Frames / {TOTAL_SECONDS.toFixed(2)}s
+                </span>
               </div>
 
               <h1
                 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#141413] leading-[1.08]"
                 style={{ fontFamily: "'Fraunces', Georgia, serif", textWrap: 'balance' }}
               >
-                The Day Groceries Went Self-Serve
+                {reel.title}
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[#4A4842]">
-                In 1916 Memphis, grocer Clarence Saunders locked clerks behind a counter-free turnstile and handed
-                skeptical shoppers a wicker basket. Every rival laughed—until open eye-level shelves turned errand runs
-                into twice-as-fast impulse buying.
-              </p>
+              <p className="max-w-2xl text-base leading-relaxed text-[#4A4842]">{reel.summary}</p>
             </div>
 
             {/* Active Beat Transcript + Synchronized Bed Controls */}
@@ -427,7 +620,7 @@ export default function App() {
           <div>
             <div className="text-xs text-[#6B6860]">Duration &amp; Frame Count</div>
             <div className="mt-1 text-2xl font-bold tabular-nums text-[#141413]">
-              53.16s <span className="text-sm font-normal text-[#6B6860]">({TOTAL_FRAMES}f)</span>
+              {TOTAL_SECONDS.toFixed(2)}s <span className="text-sm font-normal text-[#6B6860]">({TOTAL_FRAMES}f)</span>
             </div>
           </div>
           <div>
@@ -436,7 +629,7 @@ export default function App() {
           </div>
           <div>
             <div className="text-xs text-[#6B6860]">Narration Word Count</div>
-            <div className="mt-1 text-2xl font-bold tabular-nums text-[#141413]">177 Words</div>
+            <div className="mt-1 text-2xl font-bold tabular-nums text-[#141413]">{reel.wordCount} Words</div>
           </div>
         </section>
 
@@ -527,7 +720,7 @@ export default function App() {
                 >
                   Recording Script
                 </h2>
-                <p className="text-xs text-[#6B6860]">177 words calibrated at 5.8 syllables/s with dramatic pauses</p>
+                <p className="text-xs text-[#6B6860]">{reel.wordCount} words calibrated at 5.8 syllables/s with dramatic pauses</p>
               </div>
               <button
                 type="button"
@@ -560,7 +753,7 @@ export default function App() {
               <p className="text-sm leading-relaxed text-[#4A4842]">
                 Run the local full-HD pipeline under <span className="font-mono text-xs">REMOTION_LOOK=full</span> or
                 dispatch the 8-chunk GitHub Actions workflow to compile{' '}
-                <span className="font-mono text-xs">02_self_serve_grocery_v1.mp4</span> directly into GitHub Releases.
+                <span className="font-mono text-xs">{reel.outputMp4}</span> directly into GitHub Releases.
               </p>
 
               <div className="rounded-lg border border-[#E5E4DE] bg-[#FAFAF7] p-3.5 font-mono text-xs text-[#141413] overflow-x-auto">
@@ -578,8 +771,8 @@ export default function App() {
             </div>
 
             <div className="border-t border-[#E5E4DE] pt-4 text-xs text-[#6B6860] space-y-1">
-              <div>Workflow: render-self-serve.yml (8 parallel workers + FFmpeg audio merge)</div>
-              <div>Audio Track: animated-shorts-kit/code/public/02_self_serve_grocery_bed.mp3</div>
+              <div>Workflow: {reel.workflowName} (8 parallel workers + FFmpeg audio merge)</div>
+              <div>Audio Track: {reel.audioPathLabel}</div>
             </div>
           </div>
         </section>
@@ -587,7 +780,7 @@ export default function App() {
 
       <footer className="border-t border-[#E5E4DE] py-8 mt-12">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-[#6B6860]">
-          <span>Saunders 1916 Reel · Built on untouched v2 animated-shorts-kit</span>
+          <span>{reel.brand} · Built on untouched v2 animated-shorts-kit</span>
           <span>1080x1920 Portrait · 30 fps</span>
         </div>
       </footer>
