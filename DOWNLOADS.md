@@ -7,3 +7,4 @@ Links are added automatically after each GitHub Actions render finishes.
 | Video | Direct MP4 Link | Size | Updated |
 | --- | --- | --- | --- |
 | 04 · Traffic Light (Garrett Morgan, 1923) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/04_traffic_light_v1.mp4) | 33M | 2026-12-19 19:56 UTC |
+| 05 · Streetcar Scandal ($1 Fine, 1949) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/05_streetcar_scandal_v1.mp4) | 33M | 2026-12-20 13:39 UTC |
