@@ -8,3 +8,4 @@ Links are added automatically after each GitHub Actions render finishes.
 | --- | --- | --- | --- |
 | 04 · Traffic Light (Garrett Morgan, 1923) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/04_traffic_light_v1.mp4) | 33M | 2026-12-19 19:56 UTC |
 | 05 · Streetcar Scandal ($1 Fine, 1949) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/05_streetcar_scandal_v1.mp4) | 33M | 2026-12-20 13:39 UTC |
+| 06 · The Fake 10 for 10 Grocery Trap | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/06_ten_for_ten_v1.mp4) | 26M | 2026-12-21 08:19 UTC |
