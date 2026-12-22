@@ -1,0 +1,9 @@
+[hook] FREE delivery just robbed your wallet.
+[math] Watch. Your order is ten dollars. Delivery is three.
+[trap] The app flashes a trap: Spend fifteen dollars to unlock free delivery.
+[tempt] You think: I save three dollars. So you add one extra item.
+[snack] A six-dollar snack you never wanted. Total hits sixteen dollars instead of thirteen.
+[profit] The shop smiles. They did not lose three. They made six extra.
+[gap] It gets worse. Popular items are priced one dollar below the limit.
+[pile] So you keep filling your bag just to feel like you won.
+[loop] Next time, ignore the badge and check the final price. Because every time—

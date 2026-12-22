@@ -48,6 +48,135 @@ interface ReelConfig {
 
 const REELS: ReelConfig[] = [
   {
+    id: 'free-delivery',
+    label: '07 · Free Delivery Trap',
+    brand: 'Free Delivery Reel',
+    metaTag: 'Reel 07',
+    title: 'Why “Free Delivery” Costs You More',
+    summary:
+      'Built from your 41-screenshot YouTube Studio audit: 40.91 seconds (inside 35–45s), Frame-1 conflict with your recurring fedora/glasses host, TV-readable 3–4 word captions, universal PH/NG/US money-trap math ($13 vs $16), a twist every ~5 seconds, and a seamless loop back to line 1.',
+    totalSeconds: 40.91,
+    totalFrames: 1228,
+    wordCount: 101,
+    audioSrc: '/audio/free_delivery_sfx_bed.mp3',
+    audioDownloadName: '07_free_delivery_bed.mp3',
+    renderCmd: 'cd animated-shorts-kit/code && ./render_free_delivery.sh',
+    outputMp4: '07_free_delivery_v1.mp4',
+    workflowName: 'render-07-free-delivery.yml',
+    workers: 6,
+    audioPathLabel: 'animated-shorts-kit/code/public/07_free_delivery_bed.mp3',
+    beats: [
+      {
+        id: 'hook',
+        index: '01',
+        title: 'FREE DELIVERY ROBBED YOU',
+        startSec: 0.15,
+        endSec: 3.07,
+        frame: 45,
+        still: '/stills_free_delivery/hook.jpg',
+        camera: 'FS -> FS hero arc',
+        lighting: 'Crisp Store Daylight',
+        narration: 'FREE delivery just robbed your wallet.',
+      },
+      {
+        id: 'math',
+        index: '02',
+        title: '$10 + $3 = $13',
+        startSec: 3.07,
+        endSec: 7.3,
+        frame: 156,
+        still: '/stills_free_delivery/math.jpg',
+        camera: 'FS -> FS checkout dolly',
+        lighting: 'Crisp Store Daylight',
+        narration: 'Watch. Your order is ten dollars. Delivery is three.',
+      },
+      {
+        id: 'trap',
+        index: '03',
+        title: 'Spend $15 Progress Bar',
+        startSec: 7.3,
+        endSec: 12.27,
+        frame: 294,
+        still: '/stills_free_delivery/trap.jpg',
+        camera: 'FS -> FS aisle dolly',
+        lighting: 'Warm Grocery Interior',
+        narration: 'The app flashes a trap: Spend fifteen dollars to unlock free delivery.',
+      },
+      {
+        id: 'tempt',
+        index: '04',
+        title: '“Save $3” → Add $6 Snack',
+        startSec: 12.27,
+        endSec: 16.82,
+        frame: 436,
+        still: '/stills_free_delivery/tempt.jpg',
+        camera: 'FS -> FS aisle dolly',
+        lighting: 'Warm Grocery Interior',
+        narration: 'You think: I save three dollars. So you add one extra item.',
+      },
+      {
+        id: 'snack',
+        index: '05',
+        title: 'Receipt Jumps to $16',
+        startSec: 16.82,
+        endSec: 22.65,
+        frame: 592,
+        still: '/stills_free_delivery/snack.jpg',
+        camera: 'FS -> FS receipt arc',
+        lighting: 'Crisp Store Daylight',
+        narration: 'A six-dollar snack you never wanted. Total hits sixteen dollars instead of thirteen.',
+      },
+      {
+        id: 'profit',
+        index: '06',
+        title: 'Shop Made +$6 Extra',
+        startSec: 22.65,
+        endSec: 26.89,
+        frame: 743,
+        still: '/stills_free_delivery/profit.jpg',
+        camera: 'FS -> FS payoff dolly',
+        lighting: 'Crisp Store Daylight',
+        narration: 'The shop smiles. They did not lose three. They made six extra.',
+      },
+      {
+        id: 'gap',
+        index: '07',
+        title: '$14 Item · $1 Short',
+        startSec: 26.89,
+        endSec: 32.49,
+        frame: 891,
+        still: '/stills_free_delivery/gap.jpg',
+        camera: 'FS -> FS aisle dolly',
+        lighting: 'Warm Grocery Interior',
+        narration: 'It gets worse. Popular items are priced one dollar below the limit.',
+      },
+      {
+        id: 'pile',
+        index: '08',
+        title: 'Bag Hits $28',
+        startSec: 32.49,
+        endSec: 35.88,
+        frame: 1026,
+        still: '/stills_free_delivery/pile.jpg',
+        camera: 'FS -> FS aisle dolly',
+        lighting: 'Warm Grocery Interior',
+        narration: 'So you keep filling your bag just to feel like you won.',
+      },
+      {
+        id: 'loop',
+        index: '09',
+        title: '$13 vs $16 Loop',
+        startSec: 35.88,
+        endSec: 40.91,
+        frame: 1152,
+        still: '/stills_free_delivery/loop.jpg',
+        camera: 'FS -> FS loop push',
+        lighting: 'Golden Hour Resolution',
+        narration: 'Next time, ignore the badge and check the final price. Because every time—',
+      },
+    ],
+  },
+  {
     id: 'ten-for-ten',
     label: '06 · 10 for $10 Trap',
     brand: '10 for $10 Reel',
@@ -915,9 +1044,22 @@ export default function App() {
           <div className="lg:col-span-5 flex items-center justify-center">
             <div className="relative w-full max-w-[330px] aspect-[9/16] rounded-2xl overflow-hidden border border-[#DCDAD2] bg-[#1C1B18]">
               {failedImages[activeBeat.id] ? (
-                <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#E5E4DE]">
-                  <p className="text-xs uppercase tracking-widest text-[#A8A49B]">Frame {activeBeat.frame}</p>
-                  <p className="mt-2 text-lg font-semibold">{activeBeat.title}</p>
+                <div className="flex h-full w-full flex-col items-center justify-center bg-[#181816] p-7 text-center text-[#FAFAF7]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#F59E0B]">
+                    Beat {activeBeat.index} · f{activeBeat.frame}
+                  </span>
+                  <p
+                    className="mt-3 text-2xl font-bold leading-tight text-white"
+                    style={{ fontFamily: "'Fraunces', Georgia, serif" }}
+                  >
+                    {activeBeat.title}
+                  </p>
+                  <p className="mt-4 text-xs leading-relaxed text-[#A8A49B]">
+                    “{activeBeat.narration}”
+                  </p>
+                  <span className="mt-6 text-[11px] font-mono text-[#78746C]">
+                    Ready for GitHub Actions render
+                  </span>
                 </div>
               ) : (
                 <img
@@ -1008,8 +1150,16 @@ export default function App() {
                     className="relative aspect-[9/16] w-full overflow-hidden bg-[#1C1B18] text-left focus-visible:outline-none"
                   >
                     {failedImages[beat.id] ? (
-                      <div className="flex h-full items-center justify-center p-4 text-xs text-[#E5E4DE]">
-                        {beat.title}
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#181816] p-5 text-center text-[#FAFAF7]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F59E0B]">
+                          Beat {beat.index}
+                        </span>
+                        <span className="mt-2 text-sm font-semibold leading-snug text-white">
+                          {beat.title}
+                        </span>
+                        <span className="mt-2 text-[11px] text-[#A8A49B]">
+                          {beat.lighting}
+                        </span>
                       </div>
                     ) : (
                       <img
