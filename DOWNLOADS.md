@@ -10,3 +10,4 @@ Links are added automatically after each GitHub Actions render finishes.
 | 05 · Streetcar Scandal ($1 Fine, 1949) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/05_streetcar_scandal_v1.mp4) | 33M | 2026-12-20 13:39 UTC |
 | 06 · The Fake 10 for 10 Grocery Trap | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/06_ten_for_ten_v1.mp4) | 26M | 2026-12-21 08:19 UTC |
 | 07 · Why Free Delivery Costs You More | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/07_free_delivery_v1.mp4) | 41M | 2026-12-22 11:53 UTC |
+| 08 · Why 0% Interest Costs More | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/08_zero_interest_v1.mp4) | 31M | 2026-12-23 12:14 UTC |
