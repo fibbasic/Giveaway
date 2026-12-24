@@ -11,3 +11,4 @@ Links are added automatically after each GitHub Actions render finishes.
 | 06 · The Fake 10 for 10 Grocery Trap | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/06_ten_for_ten_v1.mp4) | 26M | 2026-12-21 08:19 UTC |
 | 07 · Why Free Delivery Costs You More | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/07_free_delivery_v1.mp4) | 41M | 2026-12-22 11:53 UTC |
 | 08 · Why 0% Interest Costs More | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/08_zero_interest_v1.mp4) | 31M | 2026-12-23 12:14 UTC |
+| NoCodeHack Engine · Decoy Drink (1080p + SFX Bed) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/decoy_drink_1080p_sfx.mp4) | 40M | 2026-12-24 13:57 UTC |
