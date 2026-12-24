@@ -2,7 +2,7 @@
 
 Audio cut: 40.647 s ("Then") -> 52.747 s ("what?") = 12.10 s (363 frames @ 30 fps).
 Every cue is locked to real ElevenLabs word timings in stories/ice-orchard/words.json.
-Hands are computed strictly in Hector's local body frame (zero crossed arms / hyperextension).
+v2: Hands computed strictly in Hector's local body frame (zero crossed arms / hyperextension) + 21-key banked camera.
 """
 
 from math import cos, pi, sin

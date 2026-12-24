@@ -1,4 +1,4 @@
-name: Render Ice Orchard Test Shot (Beat 6 · Step 4 Draft)
+name: Render Ice Orchard Beat 6 v2 (Fixed Hands & Camera)
 
 on:
   workflow_dispatch:
