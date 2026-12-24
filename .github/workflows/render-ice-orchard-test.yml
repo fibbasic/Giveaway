@@ -37,7 +37,7 @@ jobs:
           sys.path.insert(0, str(Path(".").resolve()))
           from engine.renderer import Renderer
           from engine.export import render
-          from engine.review import sheet
+          from engine.review import grid, sheet
           from engine.checks import check, summarize
 
           story = Path("stories/ice-orchard")
@@ -51,6 +51,11 @@ jobs:
           try:
               render(r, story / "voice.mp3", scene.frames(), movie, story / ".cache")
               sheet(movie)
+              stills = []
+              for ts in [0.5, 1.8, 2.95, 3.6, 5.24, 6.78, 7.25, 8.7, 9.15, 9.7, 10.2, 11.7]:
+                  f = min(scene.frames().stop - 1, max(0, round(ts * scene.fps)))
+                  stills.append((f"{ts:.2f}s", r.draw(f, still=True)))
+              grid(stills, out / "grid.jpg")
               result = check(r, out, movie)
               status = summarize({"": result}, out)
           finally:
@@ -67,6 +72,7 @@ jobs:
           name: ice-orchard-step4-review
           path: |
             animation-engine/stories/ice-orchard/out/sheet.jpg
+            animation-engine/stories/ice-orchard/out/grid.jpg
             animation-engine/stories/ice-orchard/out/checks.json
             animation-engine/stories/ice-orchard/out/feet.json
       - name: Upload raw MP4 directly to GitHub Releases

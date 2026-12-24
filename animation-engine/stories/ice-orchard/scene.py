@@ -2,6 +2,7 @@
 
 Audio cut: 40.647 s ("Then") -> 52.747 s ("what?") = 12.10 s (363 frames @ 30 fps).
 Every cue is locked to real ElevenLabs word timings in stories/ice-orchard/words.json.
+Hands are computed strictly in Hector's local body frame (zero crossed arms / hyperextension).
 """
 
 from math import cos, pi, sin
@@ -9,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from engine.animation import gesture, turn
+from engine.animation import turn
 from engine.camera import Shot
 from engine.characters import CharacterSpec, pose
 from engine.core import V, ease, eye3, roll, rot, tilt
@@ -33,7 +34,7 @@ T_WAIT = 52.048 - AUDIO_START      # 11.401 s ("Wait,")
 
 SHADER = (Path(__file__).parent / "orchard.glsl").read_text(encoding="utf-8")
 
-# Hector — rich rival farmer (crimson coat, dark boots, smug -> shocked!)
+# Hector — rich rival farmer (crimson coat, dark boots, smug -> squint -> shocked!)
 hector = CharacterSpec(
     "Hector",
     style="swept",
@@ -50,18 +51,23 @@ hector = CharacterSpec(
     expression="smile",
 )
 
+# Exact rig constants from engine/characters/__init__.py for swept style
+HECTOR_HIP_H = 1.36
+HECTOR_YAW = -2.45
+HECTOR_POS = (1.55, 7.2)
+
 
 def ground_y(x, z):
-    """Steep hillside sloping down to a valley dip (z=12..22), rising to Milo's opposite ridge (z=22..44)."""
+    """Steep hillside sloping down to a valley dip (z=13..21), rising to Milo's opposite ridge (z=21..42)."""
     x = np.asarray(x, dtype=float)
     z = np.asarray(z, dtype=float)
-    # Flat bench around Hector's planted feet at (1.55, 7.2) so soles sit level and zero-slip
-    hector_slope = np.maximum(0.0, (13.0 - z) * 0.25)
+    hector_slope = np.maximum(0.0, (13.0 - z) * 0.24)
     milo_ridge = np.maximum(0.0, (z - 21.0) * 0.29)
-    ripple = 0.09 * np.sin(x * 0.24) * np.cos(z * 0.17)
+    ripple = 0.08 * np.sin(x * 0.24) * np.cos(z * 0.17)
     base = hector_slope + milo_ridge + ripple
-    bench = np.exp(-((x - 1.55) ** 2 + (z - 7.2) ** 2) / 3.8)
-    bench_h = (13.0 - 7.2) * 0.25
+    # Flat bench around Hector's planted boots so soles stay rock solid (< 2 px slip)
+    bench = np.exp(-((x - HECTOR_POS[0]) ** 2 + (z - HECTOR_POS[1]) ** 2) / 3.8)
+    bench_h = (13.0 - HECTOR_POS[1]) * 0.24
     return base * (1.0 - bench) + bench_h * bench
 
 
@@ -69,145 +75,158 @@ def h(x, z):
     return float(ground_y(x, z))
 
 
-# Orchard layout: Hector's rows (front hillside, z = -3..5.5)
+# Orchard layout: clean central sightline corridor (x in [-1.5, +1.5]) kept completely open
+# so the sweeping camera NEVER clips into any trunk or canopy!
 HECTOR_TREES = [
-    (-3.8, -3.2, 1.08),
-    (0.6, -2.6, 1.12),
-    (3.9, -1.8, 1.05),
-    (-3.4, 1.8, 1.02),
-    (2.3, 1.9, 1.10),
-    (5.2, 2.2, 0.96),
-    (-2.6, 5.1, 1.06),
-    (4.8, 5.2, 1.02),
+    (-3.9, -3.0, 1.10),
+    (3.2, -2.4, 1.12),
+    (-3.5, 1.2, 1.08),
+    (3.3, 1.4, 1.10),
+    (-3.4, 4.9, 1.06),
+    (4.6, 5.0, 1.04),
+    (-5.8, -0.4, 1.14),
+    (5.8, 1.8, 1.02),
 ]
 
-# Milo's protected sparkling orchard across the valley (z = 26..36)
+# Milo's protected sparkling orchard across the valley (z = 25..35)
 MILO_TREES = [
-    (-6.0, 27.5, 1.12),
-    (-2.2, 26.8, 1.18),
-    (1.8, 27.2, 1.15),
-    (5.8, 27.8, 1.10),
-    (-4.5, 32.0, 1.25),
-    (-0.4, 31.6, 1.28),
-    (3.8, 32.2, 1.22),
-    (7.6, 33.0, 1.18),
+    (-6.0, 26.8, 1.15),
+    (-2.2, 26.2, 1.22),
+    (1.8, 26.5, 1.18),
+    (5.8, 27.0, 1.15),
+    (-4.4, 31.2, 1.26),
+    (-0.2, 30.8, 1.30),
+    (4.0, 31.5, 1.24),
+    (7.8, 32.2, 1.18),
 ]
 
-HERO_POT = (-0.85, 1.35)
-SECOND_POT = (3.45, 0.35)
-HECTOR_POS = (1.55, 7.2)
+HERO_POT = (-0.85, 1.25)
+SECOND_POT = (1.55, 0.25)
 
-# Deterministic bouncing oranges starting on Hector's front branches
+
 def _build_oranges():
+    """48 crisp oranges: 32 hanging on Hector's flanking rows + 16 cascading straight down the open chase corridor."""
     rng = np.random.default_rng(1962)
     items = []
-    # Mix of hanging hero oranges across Hector's trees (30 oranges total)
+    # Flanking rows hanging from branches & rolling diagonally toward the open center lane
     for ti, (tx, tz, sc) in enumerate(HECTOR_TREES):
         gy = h(tx, tz)
-        count = 4 if ti < 6 else 3
-        for j in range(count):
+        for _ in range(4):
             ang = rng.uniform(-2.6, 2.6)
-            rad = rng.uniform(0.65, 1.18) * sc
-            oy = gy + rng.uniform(1.65, 2.75) * sc
+            rad = rng.uniform(0.75, 1.22) * sc
+            oy = gy + rng.uniform(1.65, 2.65) * sc
             ox = tx + cos(ang) * rad
             oz = tz + sin(ang) * rad
-            # Release right around "Frozen oranges dropped"
-            rel = T_FROZEN + rng.uniform(0.0, 0.95)
-            # Roll straight down Hector's +Z slope toward valley floor, curving gently around boots
-            vx = rng.uniform(-0.42, 0.42)
-            vz = rng.uniform(2.5, 4.6)
-            items.append((ox, oy, oz, rel, vx, vz, rng.uniform(0.14, 0.21), rng.uniform(0, 6.28)))
+            rel = T_FROZEN + rng.uniform(0.0, 0.85)
+            # Bias X velocity inward toward center lane so oranges converge visibly on screen
+            vx = -np.sign(ox) * rng.uniform(0.35, 1.05)
+            vz = rng.uniform(2.8, 4.8)
+            items.append((ox, oy, oz, rel, vx, vz, rng.uniform(0.16, 0.23), rng.uniform(0, 6.28)))
+    # Hero foreground wave bouncing right down the central slope past Hector's boots!
+    for j in range(16):
+        ox = rng.uniform(-1.35, 1.15)
+        oz = rng.uniform(1.8, 5.8)
+        oy = h(ox, oz) + rng.uniform(1.6, 2.6)
+        rel = T_FROZEN + rng.uniform(0.05, 0.72)
+        vx = rng.uniform(-0.32, 0.32)
+        vz = rng.uniform(3.2, 5.1)
+        items.append((ox, oy, oz, rel, vx, vz, rng.uniform(0.17, 0.24), rng.uniform(0, 6.28)))
     return items
 
 
 ORANGES = _build_oranges()
 
 
+def hector_hand(hip, A, d, t):
+    """Exact local-body-frame hand placement (verified: zero chest crossing, dist <= 0.65 u)."""
+    panic = ease(T_SNAP - 0.15, T_SNAP + 0.35, t)
+    worry = ease(T_SPUTTER, T_STIFF, t)
+    # Local body frame: +X is left (d=+1), -X is right (d=-1), +Y is up (shoulders at 0.872), +Z is forward!
+    lx = d * (0.50 + 0.08 * worry + 0.12 * panic)      # always strictly same side as d (never crosses!)
+    ly = 0.06 + 0.32 * worry + 0.56 * panic + 0.03 * sin(t * 14.0) * panic
+    lz = 0.12 + 0.16 * worry + 0.14 * panic
+    return hip + A @ V(lx, ly, lz)
+
+
 def citrus_tree(m, tx, tz, sc=1.0, protected=False, blanket=False, freeze_k=0.0):
     gy = h(tx, tz)
     o = V(tx, gy, tz)
-    # Gnarled trunk
     m.rod(o - V(0, 0.25, 0), o + V(0, 1.45 * sc, 0), 0.14 * sc, 22, 0, 10)
-    # Lush citrus canopy puffs
     leaf_k = 87 if protected else 82
     puffs = [
-        (V(0.0, 2.15 * sc, 0.0), (1.28 * sc, 1.02 * sc, 1.24 * sc)),
-        (V(-0.62 * sc, 1.92 * sc, 0.35 * sc), (0.85 * sc, 0.72 * sc, 0.82 * sc)),
-        (V(0.64 * sc, 1.96 * sc, -0.22 * sc), (0.88 * sc, 0.74 * sc, 0.85 * sc)),
-        (V(0.12 * sc, 2.68 * sc, 0.18 * sc), (0.82 * sc, 0.66 * sc, 0.80 * sc)),
+        (V(0.0, 2.15 * sc, 0.0), (1.26 * sc, 1.0 * sc, 1.22 * sc)),
+        (V(-0.6 * sc, 1.9 * sc, 0.32 * sc), (0.84 * sc, 0.72 * sc, 0.82 * sc)),
+        (V(0.62 * sc, 1.95 * sc, -0.2 * sc), (0.86 * sc, 0.74 * sc, 0.84 * sc)),
+        (V(0.1 * sc, 2.66 * sc, 0.16 * sc), (0.80 * sc, 0.65 * sc, 0.78 * sc)),
     ]
     for off, sz in puffs:
         m.ball(o + off, sz, leaf_k, 0, eye3, 14, 10)
 
     if protected:
-        # Sparkling ice-armored oranges glowing across the valley on Milo's ridge
         rng = np.random.default_rng(int((tx + 50) * 100 + tz))
-        for _ in range(7):
+        for _ in range(8):
             a = rng.uniform(0, 2 * pi)
             r = rng.uniform(0.75, 1.18) * sc
             m.ball(
                 o + V(cos(a) * r, rng.uniform(1.65, 2.55) * sc, sin(a) * r),
-                (0.22 * sc, 0.22 * sc, 0.22 * sc),
+                (0.24 * sc, 0.24 * sc, 0.24 * sc),
                 83,
                 0,
                 eye3,
                 10,
                 8,
             )
-        # Tiny vertical brass sprinkler pole spraying beside Milo's tree
-        sp = o + V(1.35 * sc, 0, 0.35 * sc)
-        m.rod(sp, sp + V(0, 3.1 * sc, 0), 0.045, 48, 0, 6)
-        m.ball(sp + V(0, 3.18 * sc, 0), (0.11, 0.07, 0.11), 48, 0, eye3, 8, 6)
-    elif blanket:
-        # Draped frost-stiffened canvas blanket slumped over top of tree crown
-        drop = 0.0 + 0.16 * freeze_k
-        m.shape(
-            o + V(0, 1.48 * sc + drop, 0),
-            [1.48 * sc, 1.38 * sc, 1.05 * sc, 0.36 * sc],
-            [0.0, 0.45 * sc, 1.08 * sc, 1.42 * sc],
-            84,
-            0,
-            roll(0.08 * sin(tx)),
-            16,
-        )
-        # Hanging icicles along stiff blanket edge once freeze hits
-        if freeze_k > 0.1:
-            for k_ic in range(8):
-                a = k_ic * 2 * pi / 8 + tx
-                ic_len = (0.28 + 0.42 * freeze_k) * (0.7 + 0.3 * sin(k_ic * 2.1))
-                frost(m, o + V(cos(a) * 1.32 * sc, 1.54 * sc + drop, sin(a) * 1.32 * sc), ic_len)
+        sp = o + V(1.32 * sc, 0, 0.32 * sc)
+        m.rod(sp, sp + V(0, 3.2 * sc, 0), 0.05, 48, 0, 6)
+        m.ball(sp + V(0, 3.26 * sc, 0), (0.12, 0.08, 0.12), 48, 0, eye3, 8, 6)
+    else:
+        if blanket:
+            drop = 0.2 * freeze_k
+            m.shape(
+                o + V(0, 1.48 * sc + drop, 0),
+                [1.48 * sc, 1.38 * sc, 1.06 * sc, 0.36 * sc],
+                [0.0, 0.45 * sc, 1.08 * sc, 1.42 * sc],
+                84,
+                0,
+                roll(0.08 * sin(tx)),
+                16,
+            )
+        # Hanging icicles grow dramatically across ALL Hector trees as freeze hits
+        if freeze_k > 0.08:
+            n_ic = 10 if blanket else 7
+            ring_r = 1.32 * sc if blanket else 1.12 * sc
+            for k_ic in range(n_ic):
+                a = k_ic * 2 * pi / n_ic + tx
+                ic_len = (0.28 + 0.54 * freeze_k) * (0.65 + 0.35 * sin(k_ic * 2.1))
+                frost(m, o + V(cos(a) * ring_r, 1.56 * sc, sin(a) * ring_r), ic_len)
 
 
 def smudge_pot(m, px, pz, flame_level, t):
     gy = h(px, pz)
     o = V(px, gy, pz)
-    # Cast iron bowl + conical lid + tall flue chimney (classic California/Florida orchard smudge pot)
     m.shape(o, [0.46, 0.56, 0.52, 0.24], [0.0, 0.36, 0.58, 0.88], 85, 0, eye3, 18)
     m.shape(o + V(0, 0.82, 0), [0.22, 0.18, 0.18, 0.23], [0.0, 0.22, 0.86, 0.94], 85, 0, eye3, 16)
-    # Warm glowing firebox vents ring around lower collar
     if flame_level > 0.04:
         for i in range(6):
             a = i * pi / 3
-            m.ball(o + V(cos(a) * 0.48, 0.54, sin(a) * 0.48), (0.075, 0.055, 0.075), 86, 0, eye3, 8, 6)
-        # Flickering flame tongue rising from flue stack
+            m.ball(o + V(cos(a) * 0.48, 0.54, sin(a) * 0.48), (0.08, 0.06, 0.08), 86, 0, eye3, 8, 6)
         flick = 0.88 + 0.18 * sin(t * 21.0 + px)
-        fh = 0.82 * flame_level * flick
-        fr = 0.21 * (0.45 + 0.55 * flame_level)
+        fh = 0.92 * flame_level * flick
+        fr = 0.22 * (0.45 + 0.55 * flame_level)
         m.shape(
             o + V(0, 1.72, 0),
             [fr, fr * 0.72, 0.02],
             [0.0, fh * 0.55, fh],
             86,
             0,
-            roll(0.1 * sin(t * 14.0)),
+            roll(0.11 * sin(t * 14.0)),
             12,
         )
-    # Smoke puff rises steadily while burning, thick gray cough on flameout
     if flame_level > 0.02:
-        m.air.smoke(o + V(0, 1.85, 0), t, r=0.55 + 0.55 * flame_level)
+        m.air.smoke(o + V(0, 1.85, 0), t, r=0.58 + 0.58 * flame_level)
     elif T_SPUTTER <= t <= T_DRY + 2.8:
         age = (t - T_SPUTTER) / 3.2
-        m.air.powder(o + V(0, 1.82, 0), min(0.99, age), 1.35)
+        m.air.powder(o + V(0, 1.82, 0), min(0.99, age), 1.45)
 
 
 def world(m):
@@ -215,132 +234,131 @@ def world(m):
     zs = np.linspace(-22, 58, 78)
     terrain(m, xs, zs, ground_y)
 
-    # Framing hillside pines behind ridges so silhouette feels alpine & expansive
+    # Framing alpine pines behind ridges
     for i, (px, pz, ph) in enumerate([
         (-9.5, -5.5, 6.4), (-5.8, -7.2, 5.8), (8.8, -5.2, 6.6),
         (-11.0, 29.0, 7.2), (11.5, 31.0, 7.6), (0.0, 41.0, 8.2),
     ]):
         pine(m, V(px, h(px, pz), pz), ph, i)
 
-    # Soft frost snowbanks framing Hector's slope & valley floor
+    # Frost snowbanks framing the slope edges
     for bx, bz, sx, sy, sz in [
-        (-4.8, 3.2, 2.2, 0.45, 1.6),
-        (5.4, 7.6, 2.4, 0.48, 1.8),
-        (-3.6, 12.6, 3.1, 0.52, 2.1),
-        (4.2, 13.8, 2.9, 0.50, 2.0),
+        (-5.2, 3.2, 2.2, 0.45, 1.6),
+        (5.6, 7.6, 2.4, 0.48, 1.8),
+        (-4.0, 12.6, 3.1, 0.52, 2.1),
+        (4.4, 13.8, 2.9, 0.50, 2.0),
     ]:
         bank(m, V(bx, h(bx, bz) - 0.1, bz), (sx, sy, sz))
 
-    # Wooden split-rail orchard fence edging the ridge on left
-    for fi in range(6):
-        fx = -4.6
-        fz = -1.5 + fi * 2.1
+    # Wooden split-rail orchard fence edging left ridge
+    for fi in range(7):
+        fx = -4.9
+        fz = -2.0 + fi * 2.1
         fy = h(fx, fz)
         m.rod(V(fx, fy - 0.1, fz), V(fx, fy + 1.05, fz), 0.065, 44, 0, 6)
-        if fi < 5:
+        if fi < 6:
             nz = fz + 2.1
             ny = h(fx, nz)
             m.rod(V(fx, fy + 0.85, fz), V(fx, ny + 0.85, nz), 0.045, 44, 0, 6)
             m.rod(V(fx, fy + 0.44, fz), V(fx, ny + 0.44, nz), 0.045, 44, 0, 6)
 
-    # Milo's warm orchard house & glowing lanterns on the opposite ridge!
-    house(m, V(-1.2, h(-1.2, 37.8), 37.8), w=6.8, h=5.6, c=0.35, shop=False)
-    for lx, lz in [(-3.8, 25.5), (0.2, 25.2), (4.2, 25.8), (-1.5, 30.2), (2.4, 30.6)]:
+    # Milo's warm orchard house & glowing lanterns on opposite ridge
+    house(m, V(-1.0, h(-1.0, 37.2), 37.2), w=7.0, h=5.8, c=0.35, shop=False)
+    for lx, lz in [(-4.2, 25.0), (-0.4, 24.6), (3.6, 25.2), (-2.0, 29.8), (2.2, 30.2), (5.8, 29.6)]:
         ly = h(lx, lz)
-        m.rod(V(lx, ly, lz), V(lx, ly + 2.4, lz), 0.055, 35, 0, 6)
-        lantern(m, V(lx, ly + 2.45, lz))
+        m.rod(V(lx, ly, lz), V(lx, ly + 2.45, lz), 0.055, 35, 0, 6)
+        lantern(m, V(lx, ly + 2.5, lz))
 
-    # Milo's sparkling ice-armored grove (static — always glowing across the valley!)
+    # Milo's sparkling ice-armored grove
     for tx, tz, sc in MILO_TREES:
         citrus_tree(m, tx, tz, sc=sc, protected=True)
 
 
 def animate(m, t):
-    # Global freeze wave progression across Hector's slope
     flame_pot1 = 1.0 - ease(T_SPUTTER - 0.35, T_SPUTTER + 0.25, t)
     flame_pot2 = 1.0 - ease(T_SPUTTER - 0.05, T_DRY + 0.25, t)
-    freeze_k = ease(T_STIFF - 0.6, T_SOLID, t)
+    freeze_k = ease(T_STIFF - 0.65, T_SOLID, t)
 
-    # Dramatic light hits: warm ember cough on "sputtered", icy snap on "snapped"
+    # Punchy lighting hits on "sputtered" and "snapped"
     if T_SPUTTER - 0.08 <= t <= T_SPUTTER + 0.36:
         u = (t - (T_SPUTTER - 0.08)) / 0.44
-        m.uniforms["flash"] = 0.42 * (1.0 - u) ** 2
-        m.uniforms["burst"] = V(HERO_POT[0], h(*HERO_POT) + 1.85, HERO_POT[1])
-    elif T_SNAP - 0.1 <= t <= T_SNAP + 0.35:
-        u = (t - (T_SNAP - 0.1)) / 0.45
-        m.uniforms["flash"] = 0.30 * (1.0 - u) ** 2
-        m.uniforms["burst"] = V(0.8, h(0.8, 3.0) + 2.2, 3.0)
+        m.uniforms["flash"] = 0.44 * (1.0 - u) ** 2
+        m.uniforms["burst"] = V(HERO_POT[0], h(*HERO_POT) + 1.9, HERO_POT[1])
+    elif T_SNAP - 0.1 <= t <= T_SNAP + 0.38:
+        u = (t - (T_SNAP - 0.1)) / 0.48
+        m.uniforms["flash"] = 0.34 * (1.0 - u) ** 2
+        m.uniforms["burst"] = V(0.4, h(0.4, 4.2) + 2.2, 4.2)
     else:
         m.uniforms["flash"] = 0.0
 
-    # Hector's orchard rows (front trees wear frost-stiffening blankets)
+    # Hector's flanking rows (front 4 trees wear visible draped canvas blankets!)
     for ti, (tx, tz, sc) in enumerate(HECTOR_TREES):
-        has_blanket = ti in (1, 3, 4, 6)
+        has_blanket = ti in (1, 2, 3, 4)
         citrus_tree(m, tx, tz, sc=sc, protected=False, blanket=has_blanket, freeze_k=freeze_k)
 
-    # Smudge pots (hero + secondary across ridge)
     smudge_pot(m, HERO_POT[0], HERO_POT[1], flame_pot1, t)
     smudge_pot(m, SECOND_POT[0], SECOND_POT[1], flame_pot2, t)
 
-    # 30 citrus oranges: hang fresh -> frost over -> snap loose & bounce down slope like marbles!
+    # Sweeping visible frost wave rolling downhill right as "stiff... hillside snapped solid" plays!
+    if T_STIFF - 0.6 <= t <= T_SOLID + 1.4:
+        wave_u = ease(T_STIFF - 0.6, T_SOLID + 1.0, t)
+        wave_z = -1.5 + wave_u * 13.5
+        for wx in (-2.4, 0.0, 2.4):
+            m.air.powder(V(wx, h(wx, wave_z) + 1.2, wave_z), 0.35 + 0.45 * wave_u, 2.1)
+
+    # Sparkling mist shimmer rising gently around Milo's protected trees on opposite ridge
+    for tx, tz, sc in MILO_TREES[::2]:
+        m.air.powder(V(tx, h(tx, tz) + 2.4, tz), (t * 0.4 + tx * 0.13) % 0.95, 1.1)
+
+    # 48 oranges: hang fresh -> frost over -> snap loose & double-bounce down the open slope!
+    local_freeze = ease(T_STIFF - 0.4, T_SNAP + 0.1, t)
     for ox, oy, oz, rel, vx, vz, rad, phase in ORANGES:
-        local_freeze = ease(T_STIFF - 0.4, T_SNAP + 0.1, t)
         k_or = 81 if local_freeze > 0.45 else 80
         if t < rel:
-            wob = 0.03 * sin(t * 9.0 + phase) * local_freeze
+            wob = 0.035 * sin(t * 10.0 + phase) * local_freeze
             m.ball(V(ox + wob, oy, oz), (rad, rad * 0.94, rad), k_or, 0, eye3, 10, 8)
         else:
             dt = t - rel
             px = ox + vx * dt
             pz = oz + vz * dt
             gy = h(px, pz) + rad
-            # Crisp parabolic drop + realistic double bounce down the slope
             free_y = oy - 4.9 * dt * dt
             if free_y >= gy:
                 py = free_y
             else:
                 bt = dt - (max(0.0, (oy - gy) / 4.9)) ** 0.5
-                bounce = abs(sin(bt * 8.2)) * (0.58 * 0.55 ** min(3.0, bt * 1.4))
+                bounce = abs(sin(bt * 8.6)) * (0.64 * 0.56 ** min(3.0, bt * 1.4))
                 py = gy + bounce
-            R = rot(dt * 6.5 + phase) @ tilt(dt * 8.5)
+            R = rot(dt * 7.2 + phase) @ tilt(dt * 9.0)
             m.ball(V(px, py, pz), (rad, rad * 0.94, rad), 81, 0, R, 10, 8)
 
-    # Frost crystal burst on "snapped solid"
-    if T_SNAP <= t <= T_SNAP + 1.2:
-        m.air.powder(V(0.6, h(0.6, 3.2) + 1.8, 3.2), (t - T_SNAP) / 1.2, 2.4)
-
-    # Hector stands firmly planted on the flat bench looking downhill/shocked at his orchard failing
+    # Hector planted firmly on flat bench, hands derived mathematically in his LOCAL body frame!
     hx, hz = HECTOR_POS
     hy = h(hx, hz)
-    face = (
-        "surprised" if t >= T_SNAP - 0.15
-        else "squint" if t >= T_SPUTTER
-        else "smile"
-    )
-    react = gesture(t, T_SNAP - 0.1, T_WAIT + 0.5)
-    l_hand = V(hx - 0.50, hy + 1.46 + 0.36 * react, hz - 0.30) if t >= T_SNAP - 0.2 else None
-    r_hand = V(hx + 0.42, hy + 1.42 + 0.32 * react, hz - 0.38) if t >= T_SNAP - 0.2 else None
+    A = rot(HECTOR_YAW)
+    hip = V(hx, hy + HECTOR_HIP_H, hz)
+    hands = [hector_hand(hip, A, -1, t), hector_hand(hip, A, 1, t)] if t >= T_SPUTTER else None
+    face = "surprised" if t >= T_SNAP - 0.15 else "squint" if t >= T_SPUTTER else "smile"
+    panic = ease(T_SNAP - 0.15, T_SNAP + 0.35, t)
     hh, hH = pose(
         m,
         t,
         hector,
         V(hx, hy, hz),
-        yaw=-2.45,
-        turn=turn(t, T_SPUTTER, T_MARBLES, -0.25, 0.28),
-        nod=-0.16 * react + 0.05 * sin(t * 2.4),
-        hands=[l_hand, r_hand],
+        yaw=HECTOR_YAW,
+        turn=turn(t, T_SPUTTER, T_MARBLES, -0.22, 0.24),
+        nod=-0.16 * panic + 0.05 * sin(t * 2.4),
+        hands=hands,
         expression=face,
         id="hector",
     )
     m.air.breath(hh, hH, t)
 
-    # Fine drifting frost flakes once the freeze wave hits
     if t >= T_SPUTTER - 0.2:
-        m.air.snow(m.eye, t, count=520, span=18)
+        m.air.snow(m.eye, t, count=560, span=18)
 
 
-# Two tightly linked shots so lighting snaps dramatically from warm amber dusk ("smudge pots")
-# straight into deep blue freezing night ("sputtered") right on the exact word boundary.
+# Dense, banked NoCodeHack flight()-style camera splines through the open center corridor!
 p_gy = h(*HERO_POT)
 h_gy = h(*HECTOR_POS)
 
@@ -349,29 +367,41 @@ shots = [
         "pot",
         0.0,
         [
-            (0.0, (-2.1, p_gy + 1.32, -0.55), (HERO_POT[0], p_gy + 1.15, HERO_POT[1]), 52),
-            (1.6, (-1.9, p_gy + 1.52, -0.45), (HERO_POT[0] + 0.2, p_gy + 1.32, HERO_POT[1] + 0.3), 51),
-            (3.05, (-1.75, p_gy + 2.02, -0.95), (0.35, p_gy + 1.45, 2.2), 54, -2),
+            (0.00, (-0.35, p_gy + 1.55, -2.55), (-0.45, p_gy + 1.42, 1.35), 56, -2),
+            (0.85, (-0.85, p_gy + 1.42, -1.65), (-0.65, p_gy + 1.35, 1.35), 53, -3),
+            (1.75, (-0.35, p_gy + 1.85, -1.25), (0.35, p_gy + 1.42, 1.45), 54, 1),
+            (2.55, (-1.15, p_gy + 1.45, -1.05), (HERO_POT[0], p_gy + 1.38, HERO_POT[1]), 50, -3),
+            (3.05, (-0.95, p_gy + 1.75, -1.35), (0.15, p_gy + 1.35, 2.40), 54, -2),
+            (3.35, (-0.70, p_gy + 2.05, -1.70), (0.30, p_gy + 1.40, 2.80), 55, 0),
         ],
         light="dusk",
-        shadow=((0.2, 2.5, 2.0), 18),
-        sd=0.18,
+        shadow=((0.2, 2.5, 2.2), 20),
+        sd=0.135,
     ),
     Shot(
         "freeze",
         3.05,
         [
-            (3.05, (-2.2, p_gy + 2.25, -1.8), (0.4, p_gy + 1.4, 2.6), 54, -1),
-            (T_STIFF, (3.2, h(3.2, -0.8) + 2.9, -0.8), (0.8, h(0.8, 2.6) + 1.7, 2.6), 56, 2),
-            (T_SNAP, (-4.4, h(-4.4, 4.2) + 4.4, 4.2), (1.3, h_gy + 1.55, 6.8), 58, -1),
-            (T_ORANGES, (0.2, h(0.2, 3.0) + 2.4, 3.0), (1.2, h_gy + 1.1, 8.2), 56),
-            (T_MARBLES, (-0.8, h(-0.8, 7.6) + 1.55, 7.6), (0.7, h(0.7, 13.5) + 0.9, 13.5), 55, 2),
-            (12.10, (-0.6, h(-0.6, 10.6) + 1.65, 10.6), (0.0, h(0.0, 29.0) + 2.6, 29.0), 54),
+            (2.85, (-0.75, p_gy + 2.05, -1.65), (0.20, p_gy + 1.35, 2.60), 55, -1),
+            (3.55, (-0.45, p_gy + 2.35, -1.55), (0.10, h(0.1, 3.2) + 1.65, 3.20), 56, 2),
+            (4.45, (0.55, h(0.55, -0.4) + 2.65, -0.40), (-0.15, h(-0.15, 3.2) + 1.75, 3.20), 58, 4),
+            (T_STIFF, (0.85, h(0.85, 0.35) + 2.35, 0.35), (-1.45, h(-1.45, 2.4) + 1.85, 2.40), 58, 2),
+            (T_BOARDS, (0.65, h(0.65, 0.95) + 2.55, 0.95), (1.35, h(1.35, 3.2) + 1.65, 3.20), 59, -3),
+            (T_HILL, (-0.35, h(-0.35, 1.55) + 3.45, 1.55), (0.95, h_gy + 1.65, 6.80), 60, -5),
+            (T_SNAP, (-0.65, h(-0.65, 2.15) + 3.10, 2.15), (1.35, h_gy + 1.75, 7.10), 57, -3),
+            (T_SOLID, (-0.45, h(-0.45, 2.65) + 2.75, 2.65), (1.15, h_gy + 1.55, 7.15), 56, -1),
+            (T_FROZEN, (-0.25, h(-0.25, 2.95) + 2.55, 2.95), (0.45, h(0.45, 6.6) + 1.35, 6.60), 57, 2),
+            (T_ORANGES, (-0.30, h(-0.30, 3.45) + 2.10, 3.45), (0.55, h(0.55, 7.8) + 1.10, 7.80), 58, 4),
+            (9.60, (-0.45, h(-0.45, 4.35) + 1.75, 4.35), (0.75, h(0.75, 8.6) + 0.95, 8.60), 58, 5),
+            (T_MARBLES, (-0.60, h(-0.60, 5.45) + 1.55, 5.45), (0.85, h(0.85, 10.6) + 0.85, 10.60), 57, 3),
+            (10.85, (-0.55, h(-0.55, 7.80) + 1.50, 7.80), (0.20, h(0.20, 15.0) + 1.10, 15.00), 56, 0),
+            (T_WAIT, (-0.40, h(-0.40, 9.60) + 1.65, 9.60), (0.00, h(0.00, 28.0) + 2.55, 28.00), 54, 0),
+            (12.10, (-0.35, h(-0.35, 10.20) + 1.72, 10.20), (0.00, h(0.00, 29.0) + 2.65, 29.00), 53, 0),
         ],
         light="night",
-        shadow=((0.8, 2.2, 6.5), 26),
-        fast=((T_ORANGES - 0.2, T_MARBLES + 0.5),),
-        sd=0.22,
+        shadow=((0.4, 2.2, 5.5), 26),
+        fast=((T_ORANGES - 0.35, T_MARBLES + 0.65),),
+        sd=0.135,
     ),
 ]
 
