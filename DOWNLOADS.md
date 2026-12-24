@@ -13,3 +13,4 @@ Links are added automatically after each GitHub Actions render finishes.
 | 08 · Why 0% Interest Costs More | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/08_zero_interest_v1.mp4) | 31M | 2026-12-23 12:14 UTC |
 | NoCodeHack Engine · Decoy Drink (1080p + SFX Bed) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/decoy_drink_1080p_sfx.mp4) | 40M | 2026-12-24 13:57 UTC |
 | Ice Orchard · Step 4 Test Shot (Beat 6 Draft + Voice) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/ice_orchard_test_beat6.mp4) | 3.4M | 2026-12-24 15:30 UTC |
+| Ice Orchard · Beat 6 v2 (Fixed Hands & Camera) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/ice_orchard_beat6_v2.mp4) | 4.6M | 2026-12-24 17:12 UTC |
