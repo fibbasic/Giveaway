@@ -1,0 +1,552 @@
+[
+  {
+    "word": "He",
+    "start": 0.25,
+    "end": 0.564
+  },
+  {
+    "word": "skipped",
+    "start": 0.606,
+    "end": 0.92
+  },
+  {
+    "word": "the",
+    "start": 0.963,
+    "end": 1.277
+  },
+  {
+    "word": "giant",
+    "start": 1.319,
+    "end": 1.633
+  },
+  {
+    "word": "five-dollar",
+    "start": 1.675,
+    "end": 1.989
+  },
+  {
+    "word": "deal",
+    "start": 2.032,
+    "end": 2.346
+  },
+  {
+    "word": "and",
+    "start": 2.388,
+    "end": 2.702
+  },
+  {
+    "word": "grabbed",
+    "start": 2.745,
+    "end": 3.059
+  },
+  {
+    "word": "the",
+    "start": 3.101,
+    "end": 3.415
+  },
+  {
+    "word": "tiny",
+    "start": 3.457,
+    "end": 3.771
+  },
+  {
+    "word": "three-dollar",
+    "start": 3.814,
+    "end": 4.128
+  },
+  {
+    "word": "cup.",
+    "start": 4.17,
+    "end": 4.484
+  },
+  {
+    "word": "You",
+    "start": 4.526,
+    "end": 4.84
+  },
+  {
+    "word": "see,",
+    "start": 4.883,
+    "end": 5.197
+  },
+  {
+    "word": "everyone",
+    "start": 5.239,
+    "end": 5.553
+  },
+  {
+    "word": "else",
+    "start": 5.595,
+    "end": 5.909
+  },
+  {
+    "word": "was",
+    "start": 5.952,
+    "end": 6.266
+  },
+  {
+    "word": "about",
+    "start": 6.308,
+    "end": 6.622
+  },
+  {
+    "word": "to",
+    "start": 6.665,
+    "end": 6.979
+  },
+  {
+    "word": "lose",
+    "start": 7.021,
+    "end": 7.335
+  },
+  {
+    "word": "twelve",
+    "start": 7.377,
+    "end": 7.691
+  },
+  {
+    "word": "dollars.",
+    "start": 7.734,
+    "end": 8.048
+  },
+  {
+    "word": "His",
+    "start": 8.09,
+    "end": 8.404
+  },
+  {
+    "word": "friend",
+    "start": 8.446,
+    "end": 8.76
+  },
+  {
+    "word": "laughed.",
+    "start": 8.803,
+    "end": 9.117
+  },
+  {
+    "word": "\"Two",
+    "start": 9.159,
+    "end": 9.473
+  },
+  {
+    "word": "more",
+    "start": 9.515,
+    "end": 9.829
+  },
+  {
+    "word": "buys",
+    "start": 9.872,
+    "end": 10.186
+  },
+  {
+    "word": "double!",
+    "start": 10.228,
+    "end": 10.542
+  },
+  {
+    "word": "Bad",
+    "start": 10.585,
+    "end": 10.899
+  },
+  {
+    "word": "at",
+    "start": 10.941,
+    "end": 11.255
+  },
+  {
+    "word": "math?\"",
+    "start": 11.297,
+    "end": 11.611
+  },
+  {
+    "word": "Then",
+    "start": 11.654,
+    "end": 11.968
+  },
+  {
+    "word": "the",
+    "start": 12.01,
+    "end": 12.324
+  },
+  {
+    "word": "rival",
+    "start": 12.366,
+    "end": 12.68
+  },
+  {
+    "word": "walked",
+    "start": 12.723,
+    "end": 13.037
+  },
+  {
+    "word": "out",
+    "start": 13.079,
+    "end": 13.393
+  },
+  {
+    "word": "hugging",
+    "start": 13.435,
+    "end": 13.749
+  },
+  {
+    "word": "the",
+    "start": 13.792,
+    "end": 14.106
+  },
+  {
+    "word": "giant",
+    "start": 14.148,
+    "end": 14.462
+  },
+  {
+    "word": "cup.",
+    "start": 14.505,
+    "end": 14.819
+  },
+  {
+    "word": "The",
+    "start": 14.861,
+    "end": 15.175
+  },
+  {
+    "word": "crowd",
+    "start": 15.217,
+    "end": 15.531
+  },
+  {
+    "word": "cheered.",
+    "start": 15.574,
+    "end": 15.888
+  },
+  {
+    "word": "The",
+    "start": 15.93,
+    "end": 16.244
+  },
+  {
+    "word": "shopkeeper",
+    "start": 16.286,
+    "end": 16.6
+  },
+  {
+    "word": "slid",
+    "start": 16.643,
+    "end": 16.957
+  },
+  {
+    "word": "a",
+    "start": 16.999,
+    "end": 17.313
+  },
+  {
+    "word": "four-fifty",
+    "start": 17.355,
+    "end": 17.669
+  },
+  {
+    "word": "Medium",
+    "start": 17.712,
+    "end": 18.026
+  },
+  {
+    "word": "beside",
+    "start": 18.068,
+    "end": 18.382
+  },
+  {
+    "word": "the",
+    "start": 18.425,
+    "end": 18.739
+  },
+  {
+    "word": "five-dollar",
+    "start": 18.781,
+    "end": 19.095
+  },
+  {
+    "word": "Large.",
+    "start": 19.137,
+    "end": 19.451
+  },
+  {
+    "word": "So",
+    "start": 19.494,
+    "end": 19.808
+  },
+  {
+    "word": "the",
+    "start": 19.85,
+    "end": 20.164
+  },
+  {
+    "word": "rival",
+    "start": 20.206,
+    "end": 20.52
+  },
+  {
+    "word": "grabbed",
+    "start": 20.563,
+    "end": 20.877
+  },
+  {
+    "word": "three",
+    "start": 20.919,
+    "end": 21.233
+  },
+  {
+    "word": "\"best",
+    "start": 21.275,
+    "end": 21.589
+  },
+  {
+    "word": "value\"",
+    "start": 21.632,
+    "end": 21.946
+  },
+  {
+    "word": "cups.",
+    "start": 21.988,
+    "end": 22.302
+  },
+  {
+    "word": "Then",
+    "start": 22.345,
+    "end": 22.659
+  },
+  {
+    "word": "his",
+    "start": 22.701,
+    "end": 23.015
+  },
+  {
+    "word": "stack",
+    "start": 23.057,
+    "end": 23.371
+  },
+  {
+    "word": "tipped.",
+    "start": 23.414,
+    "end": 23.728
+  },
+  {
+    "word": "Coins",
+    "start": 23.77,
+    "end": 24.084
+  },
+  {
+    "word": "flew",
+    "start": 24.126,
+    "end": 24.44
+  },
+  {
+    "word": "everywhere.",
+    "start": 24.483,
+    "end": 24.797
+  },
+  {
+    "word": "Fifteen",
+    "start": 24.839,
+    "end": 25.153
+  },
+  {
+    "word": "dollars",
+    "start": 25.195,
+    "end": 25.509
+  },
+  {
+    "word": "gone\u2014for",
+    "start": 25.552,
+    "end": 25.866
+  },
+  {
+    "word": "one",
+    "start": 25.908,
+    "end": 26.222
+  },
+  {
+    "word": "tiny",
+    "start": 26.265,
+    "end": 26.579
+  },
+  {
+    "word": "thirst.",
+    "start": 26.621,
+    "end": 26.935
+  },
+  {
+    "word": "Wait,",
+    "start": 26.977,
+    "end": 27.291
+  },
+  {
+    "word": "what?",
+    "start": 27.334,
+    "end": 27.648
+  },
+  {
+    "word": "Nobody",
+    "start": 27.69,
+    "end": 28.004
+  },
+  {
+    "word": "buys",
+    "start": 28.046,
+    "end": 28.36
+  },
+  {
+    "word": "that",
+    "start": 28.403,
+    "end": 28.717
+  },
+  {
+    "word": "middle",
+    "start": 28.759,
+    "end": 29.073
+  },
+  {
+    "word": "cup.",
+    "start": 29.115,
+    "end": 29.429
+  },
+  {
+    "word": "It",
+    "start": 29.472,
+    "end": 29.786
+  },
+  {
+    "word": "is",
+    "start": 29.828,
+    "end": 30.142
+  },
+  {
+    "word": "like",
+    "start": 30.185,
+    "end": 30.499
+  },
+  {
+    "word": "a",
+    "start": 30.541,
+    "end": 30.855
+  },
+  {
+    "word": "fake",
+    "start": 30.897,
+    "end": 31.211
+  },
+  {
+    "word": "door",
+    "start": 31.254,
+    "end": 31.568
+  },
+  {
+    "word": "beside",
+    "start": 31.61,
+    "end": 31.924
+  },
+  {
+    "word": "a",
+    "start": 31.966,
+    "end": 32.28
+  },
+  {
+    "word": "paid",
+    "start": 32.323,
+    "end": 32.637
+  },
+  {
+    "word": "gate.",
+    "start": 32.679,
+    "end": 32.993
+  },
+  {
+    "word": "It",
+    "start": 33.035,
+    "end": 33.349
+  },
+  {
+    "word": "only",
+    "start": 33.392,
+    "end": 33.706
+  },
+  {
+    "word": "pushes",
+    "start": 33.748,
+    "end": 34.062
+  },
+  {
+    "word": "you",
+    "start": 34.105,
+    "end": 34.419
+  },
+  {
+    "word": "to",
+    "start": 34.461,
+    "end": 34.775
+  },
+  {
+    "word": "five.",
+    "start": 34.817,
+    "end": 35.131
+  },
+  {
+    "word": "Keep",
+    "start": 35.174,
+    "end": 35.488
+  },
+  {
+    "word": "the",
+    "start": 35.53,
+    "end": 35.844
+  },
+  {
+    "word": "tiny",
+    "start": 35.886,
+    "end": 36.2
+  },
+  {
+    "word": "cup.",
+    "start": 36.243,
+    "end": 36.557
+  },
+  {
+    "word": "Small",
+    "start": 36.599,
+    "end": 36.913
+  },
+  {
+    "word": "or",
+    "start": 36.955,
+    "end": 37.269
+  },
+  {
+    "word": "Large?",
+    "start": 37.312,
+    "end": 37.626
+  },
+  {
+    "word": "Comment",
+    "start": 37.668,
+    "end": 37.982
+  },
+  {
+    "word": "below.",
+    "start": 38.025,
+    "end": 38.339
+  },
+  {
+    "word": "Because",
+    "start": 38.381,
+    "end": 38.695
+  },
+  {
+    "word": "every",
+    "start": 38.737,
+    "end": 39.051
+  },
+  {
+    "word": "time\u2014",
+    "start": 39.094,
+    "end": 39.408
+  }
+]

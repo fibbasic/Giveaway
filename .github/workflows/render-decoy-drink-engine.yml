@@ -1,0 +1,181 @@
+name: Render Decoy Drink 1080p (NoCodeHack Engine)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - idx: "0"
+            start: "0"
+            end: "199"
+          - idx: "1"
+            start: "200"
+            end: "399"
+          - idx: "2"
+            start: "400"
+            end: "599"
+          - idx: "3"
+            start: "600"
+            end: "799"
+          - idx: "4"
+            start: "800"
+            end: "999"
+          - idx: "5"
+            start: "1000"
+            end: "1199"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python, FFmpeg & Mesa EGL
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-venv ffmpeg libegl1 libgl1 libgl1-mesa-dri libgles2 libglx-mesa0 libosmesa6
+      - name: Install animation-engine dependencies
+        working-directory: animation-engine
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check -q --upgrade pip
+          .venv/bin/python -m pip install --disable-pip-version-check -q -r requirements.txt
+      - name: Render clean 1080x1920 chunk ${{ matrix.idx }} (${{ matrix.start }}-${{ matrix.end }})
+        working-directory: animation-engine
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          START_F: ${{ matrix.start }}
+          END_F: ${{ matrix.end }}
+          IDX: ${{ matrix.idx }}
+        run: |
+          mkdir -p out
+          .venv/bin/python - <<'EOF'
+          import os, runpy, subprocess, sys
+          from pathlib import Path
+          import moderngl as _gl
+
+          _orig = _gl.create_standalone_context
+          _gl.create_standalone_context = lambda *a, **kw: _orig(*a, backend="egl", **kw)
+
+          sys.path.insert(0, str(Path(".").resolve()))
+          from engine.renderer import Renderer
+          from engine.audio import ffmpeg
+
+          ns = runpy.run_path("stories/decoy-drink/scene.py")
+          scene = ns["scene"]
+          start_f = int(os.environ["START_F"])
+          end_f = int(os.environ["END_F"])
+          idx = os.environ["IDX"]
+          dest = Path(f"out/chunk-{idx}.mp4")
+
+          # Clean visuals (words=()): user overlays their own ElevenLabs recording & captions cleanly.
+          r = Renderer(scene, 1080, ())
+          cmd = [
+              ffmpeg(), "-loglevel", "error", "-y",
+              "-f", "rawvideo", "-pixel_format", "bgr24",
+              "-s", f"{r.w}x{r.h}", "-r", str(scene.fps), "-i", "-",
+              "-c:v", "libx264", "-preset", "fast", "-crf", "16",
+              "-vf", "scale=out_color_matrix=bt709,format=yuv420p",
+              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+              str(dest),
+          ]
+          try:
+              with subprocess.Popen(cmd, stdin=subprocess.PIPE) as pipe:
+                  for f in range(start_f, end_f + 1):
+                      pipe.stdin.write(r.draw(f).tobytes())
+                      if (f - start_f) % 25 == 0:
+                          print(f"chunk {idx}: frame {f}/{end_f}", flush=True)
+                  pipe.stdin.close()
+                  if pipe.wait():
+                      raise RuntimeError("ffmpeg encode failed")
+          finally:
+              r.ctx.release()
+          print(f"Saved {dest}", flush=True)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decoy-drink-chunk-${{ matrix.idx }}
+          path: animation-engine/out/chunk-${{ matrix.idx }}.mp4
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: decoy-drink-chunk-*
+          path: animation-engine/chunks
+          merge-multiple: true
+      - name: Install Python, FFmpeg & scipy to synthesize SFX + music bed
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-venv ffmpeg
+          python3 -m venv animation-engine/.venv
+          animation-engine/.venv/bin/python -m pip install --disable-pip-version-check -q -r animation-engine/requirements.txt
+      - name: Concat clean 1080p video + mix mastered stereo SFX & music bed
+        working-directory: animation-engine
+        run: |
+          mkdir -p out
+          rm -f chunks/concat.txt
+          for i in 0 1 2 3 4 5; do
+            echo "file 'chunk-${i}.mp4'" >> chunks/concat.txt
+          done
+          ffmpeg -y -f concat -safe 0 -i chunks/concat.txt -c copy out/video_only.mp4
+
+          # Silent 40s carrier so engine.audio.mix produces pure mastered SFX + music bed (no voice)
+          ffmpeg -y -f lavfi -i anullsrc=r=48000:cl=mono -t 40.0 -q:a 9 -acodec libmp3lame out/silent.mp3
+          .venv/bin/python - <<'EOF'
+          import runpy, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path(".").resolve()))
+          from engine.audio import mix
+          scene = runpy.run_path("stories/decoy-drink/scene.py")["scene"]
+          mix(scene, Path("out/silent.mp3"), scene.frames(), Path("out/sfx_bed.wav"))
+          EOF
+
+          ffmpeg -y -i out/video_only.mp4 -i out/sfx_bed.wav \
+            -c:v copy -c:a aac -b:a 256k -movflags +faststart -shortest \
+            out/decoy_drink_1080p_sfx.mp4
+      - name: Upload raw MP4 directly to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: rendered-videos
+          name: Rendered Animated Shorts
+          make_latest: "true"
+          files: animation-engine/out/decoy_drink_1080p_sfx.mp4
+      - name: Add direct MP4 download link to Summary & DOWNLOADS.md
+        env:
+          FILE: decoy_drink_1080p_sfx.mp4
+          TITLE: "NoCodeHack Engine · Decoy Drink (1080p + SFX Bed)"
+        run: |
+          URL="https://github.com/${{ github.repository }}/releases/download/rendered-videos/${FILE}"
+          RELEASE_PAGE="https://github.com/${{ github.repository }}/releases/tag/rendered-videos"
+          SIZE=$(du -h "animation-engine/out/${FILE}" | cut -f1)
+          DATE=$(date -u +"%Y-%m-%d %H:%M UTC")
+          {
+            echo "## Direct MP4 Download (Clean 1080p + SFX Bed — Ready for ElevenLabs Voice)"
+            echo ""
+            echo "**[${TITLE} — ${SIZE}](${URL})**"
+            echo ""
+            echo "- All rendered videos: [Releases page](${RELEASE_PAGE})"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ ! -f DOWNLOADS.md ]; then
+            printf "# Rendered Videos — Direct MP4 Downloads\n\n| Video | Direct MP4 Link | Size | Updated |\n| --- | --- | --- | --- |\n" > DOWNLOADS.md
+          fi
+          grep -v "| ${TITLE} |" DOWNLOADS.md > DOWNLOADS.md.tmp || true
+          printf "| %s | [Download MP4](%s) | %s | %s |\n" "$TITLE" "$URL" "$SIZE" "$DATE" >> DOWNLOADS.md.tmp
+          mv DOWNLOADS.md.tmp DOWNLOADS.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DOWNLOADS.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update DOWNLOADS.md with direct link for ${FILE} [skip ci]"
+            git pull --rebase
+            git push
+          fi
