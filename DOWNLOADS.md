@@ -16,3 +16,5 @@ Links are added automatically after each GitHub Actions render finishes.
 | Ice Orchard · Beat 6 v2 (Fixed Hands & Camera) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/ice_orchard_beat6_v2.mp4) | 4.6M | 2026-12-24 17:12 UTC |
 | Blasting Day · Hero Action v1 (10s NoCodeHack Engine) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/blasting_day_action_v1.mp4) | 4.3M | 2026-12-25 07:01 UTC |
 | Nagaoka 1961 · Shosetsu-paipu Full v1 (60s, 16 Shots + ElevenLabs) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/nagaoka_pipes_full_v1.mp4) | 24M | 2026-12-25 13:04 UTC |
+
+- **09_decoy_coffee_v1.mp4** — Why 'Medium' Coffee Never Makes Sense (35s): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/09_decoy_coffee_v1.mp4
