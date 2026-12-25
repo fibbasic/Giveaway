@@ -15,3 +15,4 @@ Links are added automatically after each GitHub Actions render finishes.
 | Ice Orchard · Step 4 Test Shot (Beat 6 Draft + Voice) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/ice_orchard_test_beat6.mp4) | 3.4M | 2026-12-24 15:30 UTC |
 | Ice Orchard · Beat 6 v2 (Fixed Hands & Camera) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/ice_orchard_beat6_v2.mp4) | 4.6M | 2026-12-24 17:12 UTC |
 | Blasting Day · Hero Action v1 (10s NoCodeHack Engine) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/blasting_day_action_v1.mp4) | 4.3M | 2026-12-25 07:01 UTC |
+| Nagaoka 1961 · Shosetsu-paipu Full v1 (60s, 16 Shots + ElevenLabs) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/nagaoka_pipes_full_v1.mp4) | 24M | 2026-12-25 13:04 UTC |
