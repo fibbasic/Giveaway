@@ -1,1 +1,0 @@
-"""Bundled project templates."""
