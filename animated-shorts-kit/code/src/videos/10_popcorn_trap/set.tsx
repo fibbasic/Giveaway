@@ -427,56 +427,56 @@ export const SetBefore: React.FC<P> = ({f}) => {
         <pointLight position={[0, 3.6, 3.2]} intensity={14} distance={15} decay={1.2} color="#ffd99a" />
         <pointLight position={[1.2, 2.4, 2.8]} intensity={8} distance={9} decay={1.4} color="#ffcf78" />
 
-        {/* Snack Bar Counter (matches COUNTER_SOLID: x=-1.9..1.9, y=0..0.98, z=1.65..2.55) */}
+        {/* Snack Bar Counter (matches COUNTER_SOLID: x=-1.9..1.9, y=0..0.62, z=1.65..2.55 — waist height!) */}
         <group position={[0, 0, 2.1]}>
-          <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
-            <boxGeometry args={[3.8, 0.9, 0.88]} />
+          <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
+            <boxGeometry args={[3.8, 0.56, 0.88]} />
             <meshToonMaterial color="#6c1722" />
           </mesh>
-          <mesh position={[0, 0.45, 0.445]}>
-            <planeGeometry args={[3.78, 0.88]} />
+          <mesh position={[0, 0.28, 0.445]}>
+            <planeGeometry args={[3.78, 0.54]} />
             <meshBasicMaterial map={tex.counter} />
           </mesh>
-          <mesh position={[0, 0.94, 0]} castShadow receiveShadow>
-            <boxGeometry args={[3.94, 0.08, 0.98]} />
+          <mesh position={[0, 0.59, 0]} castShadow receiveShadow>
+            <boxGeometry args={[3.94, 0.06, 0.98]} />
             <meshToonMaterial color="#f5e6c8" />
           </mesh>
         </group>
 
-        {/* Giant Hero Popcorn Tub ($12) */}
-        <PopcornTub position={[-0.35, 0.98, 2.08]} scale={1.15 * popcornPulse} stripeTex={tex.stripe} glow={1} />
-        <mesh position={[-0.35, 1.38, 2.44]}>
-          <planeGeometry args={[0.62, 0.31]} />
+        {/* Giant Hero Popcorn Tub ($12) sitting on 0.62m counter */}
+        <PopcornTub position={[-0.45, 0.62, 2.08]} scale={1.08 * popcornPulse} stripeTex={tex.stripe} glow={1} />
+        <mesh position={[-0.45, 0.98, 2.42]}>
+          <planeGeometry args={[0.58, 0.29]} />
           <meshBasicMaterial map={tex.badge12} />
         </mesh>
 
         {/* Soda Cup (left of popcorn) */}
-        <group position={[-1.25, 0.98, 2.08]}>
-          <mesh position={[0, 0.24, 0]} castShadow>
-            <cylinderGeometry args={[0.13, 0.095, 0.48, 18]} />
+        <group position={[-1.32, 0.62, 2.08]}>
+          <mesh position={[0, 0.22, 0]} castShadow>
+            <cylinderGeometry args={[0.125, 0.09, 0.44, 18]} />
             <meshToonMaterial color="#25608a" />
           </mesh>
-          <mesh position={[0, 0.5, 0]}>
-            <cylinderGeometry args={[0.145, 0.14, 0.05, 18]} />
+          <mesh position={[0, 0.46, 0]}>
+            <cylinderGeometry args={[0.14, 0.135, 0.045, 18]} />
             <meshToonMaterial color="#f5f5f5" />
           </mesh>
-          <mesh position={[0.02, 0.62, 0]} rotation={[0, 0, -0.18]}>
-            <cylinderGeometry args={[0.015, 0.015, 0.28, 8]} />
+          <mesh position={[0.02, 0.57, 0]} rotation={[0, 0, -0.18]}>
+            <cylinderGeometry args={[0.014, 0.014, 0.26, 8]} />
             <meshToonMaterial color="#ff5442" />
           </mesh>
         </group>
 
-        {/* Golden $12 Movie Ticket Stand (right of popcorn) */}
-        <group position={[0.95, 0.98, 2.15]}>
-          <mesh position={[0, 0.18, 0]} rotation={[-0.12, -0.1, 0]}>
-            <planeGeometry args={[0.64, 0.32]} />
+        {/* Golden $12 Movie Ticket Stand (shifted to x=0.38 so banker's face at x=1.05 is 100% unobstructed!) */}
+        <group position={[0.38, 0.62, 2.15]}>
+          <mesh position={[0, 0.15, 0]} rotation={[-0.12, -0.06, 0]}>
+            <planeGeometry args={[0.58, 0.29]} />
             <meshBasicMaterial map={tex.badgeTicket} />
           </mesh>
         </group>
 
         {/* Pop-in BUY vs SNEAK binary prompt banner */}
         {showBuySneak && buyPop > 0.02 && (
-          <mesh position={[0, 2.42, 2.15]} scale={[buyPop * 2.15, buyPop * 0.52, 1]} renderOrder={6}>
+          <mesh position={[0, 2.12, 2.15]} scale={[buyPop * 2.15, buyPop * 0.52, 1]} renderOrder={6}>
             <planeGeometry args={[1, 1]} />
             <meshBasicMaterial map={tex.buySneak} transparent depthWrite={false} />
           </mesh>

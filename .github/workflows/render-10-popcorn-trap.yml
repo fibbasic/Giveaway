@@ -180,7 +180,7 @@ jobs:
           if [ ! -f DOWNLOADS.md ]; then
             echo "# Rendered Video Downloads" > DOWNLOADS.md
           fi
-          LINE="- **10_popcorn_trap_v1.mp4** — Why Movie Theater Popcorn Costs $12 (31s, dual-location): $URL"
+          LINE="- **10_popcorn_trap_v1.mp4** — Why Movie Theater Popcorn Costs \$12 (31s, dual-location): $URL"
           if ! grep -q "10_popcorn_trap_v1.mp4" DOWNLOADS.md; then
             echo "" >> DOWNLOADS.md
             echo "$LINE" >> DOWNLOADS.md

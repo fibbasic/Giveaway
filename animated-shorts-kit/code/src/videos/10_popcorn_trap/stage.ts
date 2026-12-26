@@ -20,15 +20,15 @@ export type Stage = {
   nStoryCars: number;
 };
 
-// Lobby coordinates (0 overlap with counter z=1.65..2.55, back wall z=-1.35)
-const BOSS_LOBBY: [number, number, number] = [1.25, 0, 1.05];
-const CUST_LOBBY: [number, number, number] = [-1.05, 0, 3.25];
-const POPCORN_L: [number, number, number] = [-0.35, 1.48, 2.08];
-const TICKET_L: [number, number, number] = [0.95, 1.18, 2.15];
+// Lobby coordinates (0 overlap with 0.62m counter z=1.65..2.55, back wall z=-1.35)
+const BOSS_LOBBY: [number, number, number] = [1.05, 0, 1.05];
+const CUST_LOBBY: [number, number, number] = [-0.88, 0, 3.25];
+const POPCORN_L: [number, number, number] = [-0.45, 1.02, 2.08];
+const TICKET_L: [number, number, number] = [0.38, 0.78, 2.15];
 
-// Auditorium coordinates (center aisle x=29.3..34.7 wide open!)
-const BOSS_AUDIT: [number, number, number] = [30.35, 0, 2.55];
-const CUST_AUDIT: [number, number, number] = [33.65, 0, 2.65];
+// Auditorium coordinates (center aisle x=29.3..34.7 wide open — 0.70m clear of seats!)
+const BOSS_AUDIT: [number, number, number] = [30.0, 0, 2.55];
+const CUST_AUDIT: [number, number, number] = [34.0, 0, 2.65];
 const SCREEN_A: [number, number, number] = [32.0, 3.15, -1.25];
 const SELL_BAR_A: [number, number, number] = [32.95, 2.0, 1.6];
 

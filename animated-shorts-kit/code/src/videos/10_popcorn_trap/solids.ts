@@ -2,7 +2,7 @@
 // Room A (Lobby): x = 0      Room B (Auditorium): x = 32
 type Box = [number, number, number, number, number, number, string];
 
-export const COUNTER_SOLID: Box = [-1.9, 1.9, 0, 0.98, 1.65, 2.55, 'snack counter'];
+export const COUNTER_SOLID: Box = [-1.9, 1.9, 0, 0.62, 1.65, 2.55, 'snack counter'];
 export const LOBBY_BACK: Box = [-9.0, 9.0, 0, 5.6, -1.75, -1.35, 'lobby back wall'];
 export const AUDIT_BACK: Box = [23.0, 41.0, 0, 5.6, -1.75, -1.35, 'auditorium screen wall'];
 
