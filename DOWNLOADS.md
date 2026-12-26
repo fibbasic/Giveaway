@@ -18,3 +18,5 @@ Links are added automatically after each GitHub Actions render finishes.
 | Nagaoka 1961 · Shosetsu-paipu Full v1 (60s, 16 Shots + ElevenLabs) | [Download MP4](https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/nagaoka_pipes_full_v1.mp4) | 24M | 2026-12-25 13:04 UTC |
 
 - **09_decoy_coffee_v1.mp4** — Why 'Medium' Coffee Never Makes Sense (35s): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/09_decoy_coffee_v1.mp4
+
+- **10_popcorn_trap_v1.mp4** — Why Movie Theater Popcorn Costs $12 (31s, dual-location): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/10_popcorn_trap_v1.mp4
