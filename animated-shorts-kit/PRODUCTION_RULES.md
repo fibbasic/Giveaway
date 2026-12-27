@@ -13,3 +13,10 @@ Locked in from creator review of `09_decoy_coffee`:
 3. **Multi-Location Pacing (At Least 2 Distinct Locations Per Short)**
    - Never keep an entire 26–37s Short parked at one single counter or sidewalk.
    - Cut between **2+ distinct locations** (e.g., café interior ↔ checkout/outside sidewalk, or grocery aisle ↔ home kitchen, or cinema lobby ↔ theater seats) so visual variety spikes on the turn/reveal.
+
+4. **Layered, Alive Backgrounds (2.5D/3D Craft Standard)**
+   - Never leave flat single-color walls or empty rooms behind characters.
+   - Stack **3 depth layers**: (1) textured far walls/windows/posters/curtains, (2) architectural mid-ground framing (pillars, sconces, machines, tiered seats), and (3) foreground hero action.
+   - Populate public venues (cinemas, cafés, malls, streets) with **animated background crowds** (varied staggered breathing/head-bob/props kept cleanly outside the hero aisle).
+   - Add **fake additive volumetric light shafts**, **drifting dust motes**, and **practical glowing lights** so the kit's Bloom/AO/Ink/DOF pipeline pops without slowing mobile/SwiftShader renders.
+
