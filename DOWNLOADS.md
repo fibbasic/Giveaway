@@ -20,3 +20,5 @@ Links are added automatically after each GitHub Actions render finishes.
 - **09_decoy_coffee_v1.mp4** — Why 'Medium' Coffee Never Makes Sense (35s): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/09_decoy_coffee_v1.mp4
 
 - **10_popcorn_trap_v1.mp4** — Why Movie Theater Popcorn Costs $12 (31s, dual-location): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/10_popcorn_trap_v1.mp4
+
+- **11_pizza_math_v1.mp4** — Why an 18" Pizza Beats Two 12" Pizzas ($18 Area Trap, 28s, dual-location): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/11_pizza_math_v1.mp4
