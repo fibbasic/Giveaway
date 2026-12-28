@@ -20,3 +20,8 @@ Locked in from creator review of `09_decoy_coffee`:
    - Populate public venues (cinemas, cafés, malls, streets) with **animated background crowds** (varied staggered breathing/head-bob/props kept cleanly outside the hero aisle).
    - Add **fake additive volumetric light shafts**, **drifting dust motes**, and **practical glowing lights** so the kit's Bloom/AO/Ink/DOF pipeline pops without slowing mobile/SwiftShader renders.
 
+5. **Retention Graph Patches (From `09_decoy_coffee`: 8.7K views, 75.8% stayed, 94.4% APV, 18 comments)**
+   - **Patch #1 — Cut Slow Setup (0:00–0:08 step-down):** Put all numbers/proof visually on screen at Frame 1 and compress the setup from ~8s down to **≤ 4s** so we lock flat at ~90%+ instead of dropping through 0:08.
+   - **Patch #2 — Kill the Final 4-Second Cliff (0:31–0:35 drop from ~80% → 35%):** Never give a slow 4.4s outro. Fire a **≤ 1.8s** frictionless **`Yes or no?`** (or 1-word choice) question right at the climax and cut **instantaneously** into `"Because—"` so viewers loop back into Frame 1 before swiping (targeting **105–115%+ APV**!).
+
+

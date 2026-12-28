@@ -29,6 +29,43 @@ export interface CamMetrics {
   isolatedJerkPct: number;
 }
 
+export interface CamPassResult {
+  passed: boolean;
+  isolatedJerkPct: number;
+  maxRotationStepDeg: number;
+  reasons: string[];
+}
+
+export interface NchWalkPose {
+  phase: number;
+  swing: number;
+  bob: number;
+  lean: number;
+  bank: number;
+  armSwingZ: number;
+}
+
+/**
+ * Exact numeric rules ported from github.com/nocodehack/animation-engine:
+ *  - camera/__init__.py (Gaussian spline sd=0.145s)
+ *  - checks/__init__.py (isolatedJerk < 5%, isolatedRot < 0.1 deg, rim >= +20% brighter than cheek)
+ *  - animation/__init__.py (stride cadence=2.3, bob=0.07/0.14, lean=0.043/0.16, bank=0.054*swing)
+ */
+export const NCH_RULES = {
+  camSmoothSd: 0.145,
+  maxIsolatedJerkPct: 5.0,
+  maxIsolatedRotDeg: 0.1,
+  minRimGainPct: 20.0,
+  footSlipMaxPx: 2.0,
+  walkCadence: 2.3,
+  walkStride: 0.85,
+  walkBob: 0.07,
+  runBob: 0.14,
+  walkLean: 0.043,
+  runLean: 0.16,
+  walkBank: 0.054,
+} as const;
+
 export const clamp01 = (x: number): number => Math.max(0, Math.min(1, x));
 
 /** Smoothstep ease from a to b (already clamps input to [0, 1]). */
@@ -165,3 +202,38 @@ export function measureCamMetrics(samples: CamSample[], dt: number): CamMetrics 
     isolatedJerkPct: peakJerk > 1e-8 ? (100 * isolated) / peakJerk : 0,
   };
 }
+
+/** Validate a sampled camera path against NoCodeHack's exact smoothness gate. */
+export function checkCamPass(m: CamMetrics): CamPassResult {
+  const reasons: string[] = [];
+  if (m.isolatedJerkPct >= NCH_RULES.maxIsolatedJerkPct) {
+    reasons.push(`isolatedJerkPct ${m.isolatedJerkPct.toFixed(2)}% >= ${NCH_RULES.maxIsolatedJerkPct}%`);
+  }
+  return {
+    passed: reasons.length === 0,
+    isolatedJerkPct: m.isolatedJerkPct,
+    maxRotationStepDeg: m.maxRotationStepDeg,
+    reasons,
+  };
+}
+
+/** Exact NoCodeHack walk/run body rhythm (phase, bob, lean, bank, arm swing). */
+export function nchWalkCycle(t: number, cadence: number = NCH_RULES.walkCadence, running = false): NchWalkPose {
+  const phase = t * cadence;
+  const s = Math.sin(phase * Math.PI);
+  const swing = Math.cos(phase * Math.PI);
+  return {
+    phase,
+    swing,
+    bob: (running ? NCH_RULES.runBob : NCH_RULES.walkBob) * s * s,
+    lean: running ? NCH_RULES.runLean : NCH_RULES.walkLean,
+    bank: NCH_RULES.walkBank * swing,
+    armSwingZ: 0.48 * swing,
+  };
+}
+
+/** NoCodeHack rim-light separation gate: rim edge must be >= +20% brighter than adjacent cheek. */
+export function nchRimGainPass(gainPct: number): boolean {
+  return gainPct >= NCH_RULES.minRimGainPct;
+}
+

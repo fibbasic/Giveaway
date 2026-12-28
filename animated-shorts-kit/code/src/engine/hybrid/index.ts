@@ -1,14 +1,20 @@
 export { MOOD_PRESETS, sunOffsetFor, type MoodName, type MoodPreset } from './lighting';
 export {
+  NCH_RULES,
+  checkCamPass,
   clamp01,
   ease,
   gesture,
   lerp,
   measureCamMetrics,
+  nchRimGainPass,
+  nchWalkCycle,
   sampleSmoothCam,
   turn,
   type CamKey,
   type CamMetrics,
+  type CamPassResult,
   type CamSample,
+  type NchWalkPose,
   type Vec3,
 } from './cameraMath';
