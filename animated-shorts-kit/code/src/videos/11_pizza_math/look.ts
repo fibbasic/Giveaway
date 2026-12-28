@@ -1,22 +1,23 @@
-// Light story for 11_pizza_math — warm wood-fire artisan pizzeria vs midnight-blue blueprint math lab!
+// Light story for 11_pizza_math — bright sunlit single-location artisan pizzeria ALL the way through (ZERO dark scenes!).
 import type {Tod} from '../../engine/look/look';
-import {ease, MOOD_PRESETS} from '../../engine/hybrid';
+import {MOOD_PRESETS} from '../../engine/hybrid';
 
-//   0.00 -  7.84s : warm golden pizzeria hook & counter
-//   7.84 -  9.66s : rich golden-hour chef victory smirk!
-//   9.66 - 24.42s : cool midnight-blue math lab (MOOD drops for stark glowing neon pizza proof!)
-//  24.42 - 28.03s : warm pizzeria YES/NO loop straight back into Frame 1!
+//   0.00 -  7.84s : bright sunlit daylight pizzeria hook & counter
+//   7.84 -  9.66s : rich golden-hour chef victory smirk close-up!
+//   9.66 - 24.42s : crisp sunlit daylight pizzeria pizza-math proof (bright, warm & crystal-clear!)
+//  24.42 - 28.03s : warm golden-hour YES/NO loop straight back into Frame 1!
 export const TOD: [number, Tod][] = [
-  [0, 'golden'],
+  [0, 'day'],
   [7.84, 'golden'],
   [9.66, 'day'],
   [24.42, 'golden'],
 ];
 
 export const HYBRID_MOODS = {
-  pizzeria: MOOD_PRESETS.dusk,
-  smirk: MOOD_PRESETS.dawn,
-  mathLab: MOOD_PRESETS.night,
+  pizzeria: MOOD_PRESETS.noon,
+  smirk: MOOD_PRESETS.dusk,
+  proof: MOOD_PRESETS.noon,
+  loop: MOOD_PRESETS.dawn,
 };
 
 export const INTERIOR = {
@@ -29,8 +30,5 @@ export const INTERIOR = {
   warm: [2.4, 2.8, 2.4] as [number, number, number],
 };
 
-// Deep blue-night drop across the entire math lab reveal (9.66 - 24.42s)
-export const MOOD = (f: number) => {
-  const t = f / 30;
-  return 0.88 * ease(9.58, 9.95, t) * (1 - ease(24.10, 24.50, t));
-};
+// Keep the entire Short bright and sunny — zero dark/night MOOD drops!
+export const MOOD = (_f: number) => 0;

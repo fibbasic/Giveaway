@@ -1,6 +1,6 @@
-// Fast-paced dual-location staging for 11_pizza_math (NoCodeHack + animated-shorts-kit hybrid rules):
-//   Location A (Pizzeria, x=0): chef (baker, apron) behind 0.62m waist-height counter + customer (youngman)
-//   Location B (Math Lab, x=32): midnight-blue blueprint room with live animated 12"x2 vs 18" proof!
+// Fast-paced single-location staging for 11_pizza_math (NoCodeHack + animated-shorts-kit hybrid rules):
+//   Single bright sunlit Artisan Pizzeria (x=0): chef (baker, apron) behind 0.62m waist-height counter
+//   + customer (youngman) standing close in front so every MCU/CU feels punchy and unobstructed!
 import {TOTAL, shotAt, W} from '../../engine/core/clock';
 import {autoGaze} from '../../engine/core/staging';
 import {PersonP, seq} from '../../engine/chars/rig';
@@ -21,17 +21,13 @@ export type Stage = {
   nStoryCars: number;
 };
 
-// Pizzeria coordinates (0 overlap with 0.62m counter z=1.65..2.55, back wall z=-1.35)
-const CHEF_P: [number, number, number] = [1.05, 0, 1.05];
-const CUST_P: [number, number, number] = [-0.88, 0, 3.25];
+// Tight sunlit pizzeria coordinates (0 overlap with 0.62m counter z=1.65..2.55, back wall z=-1.35)
+const CHEF_P: [number, number, number] = [0.85, 0, 1.05];
+const CUST_P: [number, number, number] = [-0.78, 0, 3.10];
 const PIES_12: [number, number, number] = [-0.62, 0.72, 2.08];
-const PIE_18: [number, number, number] = [0.62, 0.72, 2.08];
-
-// Math Lab coordinates (center aisle x=29.0..35.0 wide open!)
-const CHEF_LAB: [number, number, number] = [30.0, 0, 2.55];
-const CUST_LAB: [number, number, number] = [34.0, 0, 2.65];
-const LAB_BOARD: [number, number, number] = [32.0, 3.1, -1.25];
-const LAB_PROOF: [number, number, number] = [32.0, 0.85, 1.55];
+const PIE_18: [number, number, number] = [0.68, 0.72, 2.08];
+const PROOF_CENTER: [number, number, number] = [0.0, 0.85, 2.08];
+const MENU_BOARD: [number, number, number] = [0.0, 3.05, -1.25];
 
 export function stage(f: number): Stage {
   const s = shotAt(f);
@@ -117,27 +113,27 @@ export function stage(f: number): Stage {
     }
 
     case 'area': {
-      // Math Lab cut: "Because pizza grows by area, not width."
+      // "Because pizza grows by area, not width." (right in the sunlit pizzeria!)
       const wNot = W('area', 'not');
       P.push({
         who: 'baker',
-        p: CHEF_LAB,
+        p: CHEF_P,
         ...seq(lf, [
           [0, 'point', 'grin'],
           [wNot, 'present', 'smug'],
         ]),
         pointUp: true,
-        gaze: LAB_BOARD,
+        gaze: lf < wNot ? MENU_BOARD : 'cam',
         talk: true,
       });
       P.push({
         who: 'youngman',
-        p: CUST_LAB,
+        p: CUST_P,
         ...seq(lf, [
           [0, 'lookSide', 'surprised'],
           [wNot, 'eureka', 'shock'],
         ]),
-        gaze: LAB_BOARD,
+        gaze: MENU_BOARD,
       });
       break;
     }
@@ -147,22 +143,22 @@ export function stage(f: number): Stage {
       const w226 = W('two12', 'twenty-six');
       P.push({
         who: 'baker',
-        p: CHEF_LAB,
+        p: CHEF_P,
         ...seq(lf, [
           [0, 'present', 'happy'],
           [w226, 'point', 'smirk'],
         ]),
-        gaze: LAB_PROOF,
+        gaze: PIES_12,
         talk: true,
       });
       P.push({
         who: 'youngman',
-        p: CUST_LAB,
+        p: CUST_P,
         ...seq(lf, [
           [0, 'think', 'happy'],
           [w226, 'bounce', 'surprised'],
         ]),
-        gaze: LAB_PROOF,
+        gaze: PIES_12,
       });
       break;
     }
@@ -172,53 +168,53 @@ export function stage(f: number): Stage {
       const w254 = W('one18', 'fifty-four');
       P.push({
         who: 'baker',
-        p: CHEF_LAB,
+        p: CHEF_P,
         ...seq(lf, [
           [0, 'point', 'grin'],
           [w254, 'cheer', 'proud'],
         ]),
-        gaze: LAB_PROOF,
+        gaze: PIE_18,
         talk: true,
       });
       P.push({
         who: 'youngman',
-        p: CUST_LAB,
+        p: CUST_P,
         ...seq(lf, [
           [0, 'lookSide', 'shock'],
           [w254, 'eureka', 'shock'],
         ]),
-        gaze: LAB_PROOF,
+        gaze: PIE_18,
       });
       break;
     }
 
     case 'diff': {
-      // "That's twenty-eight extra square inches —" (glowing +28 SQ IN ring exposed!)
+      // "That's twenty-eight extra square inches —" (two 12" pies sit on 18" exposing bright gold +28 ring!)
       P.push({
         who: 'baker',
-        p: CHEF_LAB,
+        p: CHEF_P,
         ...seq(lf, [
           [0, 'flex', 'proud'],
           [W('diff', 'extra'), 'present', 'grin'],
         ]),
-        gaze: LAB_PROOF,
+        gaze: PROOF_CENTER,
         talk: true,
       });
       P.push({
         who: 'youngman',
-        p: CUST_LAB,
+        p: CUST_P,
         act: 'bounce',
         expr: 'shock',
-        gaze: LAB_PROOF,
+        gaze: PROOF_CENTER,
       });
       break;
     }
 
     case 'slices': {
-      // "basically two free slices in one box." (two glowing slices pop & spin!)
+      // "basically two free slices in one box." (two detailed pepperoni bonus slices pop & spin!)
       P.push({
         who: 'baker',
-        p: CHEF_LAB,
+        p: CHEF_P,
         ...seq(lf, [
           [0, 'cheer', 'grin'],
           [W('slices', 'box'), 'wink', 'smug'],
@@ -228,12 +224,12 @@ export function stage(f: number): Stage {
       });
       P.push({
         who: 'youngman',
-        p: CUST_LAB,
+        p: CUST_P,
         ...seq(lf, [
           [0, 'cheer', 'grin'],
           [W('slices', 'free'), 'flex', 'proud'],
         ]),
-        gaze: LAB_PROOF,
+        gaze: PROOF_CENTER,
       });
       break;
     }
@@ -275,7 +271,7 @@ export function stage(f: number): Stage {
     cars: [],
     meters: [],
     things: {},
-    clock: 19.0,
+    clock: 12.5,
     nStoryCars: 0,
   };
 }

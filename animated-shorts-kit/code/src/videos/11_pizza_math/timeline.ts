@@ -119,16 +119,16 @@ export const CAPS: [number, number][] = [
   [60, 60], // because...
 ];
 
-// Fast-paced dual-location beat sheet (9 punchy shots, avg 3.11s, <= 4s hook, <= 1.8s outro feel!)
+// Fast-paced single-location pizzeria beat sheet (9 punchy shots, avg 3.11s, <= 4s hook, tight close-ups!)
 export const SHOT_REAL: Record<string, number> = {
   hook: 0.00,    // Pizzeria: Frame-1 proof (TWO 12"=$18 vs ONE 18"=$18)
-  same: 4.31,    // Pizzeria: customer hyped about "two"
+  same: 4.31,    // Pizzeria: tight CU on 2x12" pies -> hyped customer MCU
   smirk: 7.84,   // Pizzeria: HARD UNOBSTRUCTED CU ON CHEF VICTORY SMIRK!
-  area: 9.66,    // Math Lab: hard cut into midnight-blue blueprint room ("area, not width!")
-  two12: 12.69,  // Math Lab: two glowing 12" pies snap down -> 226 SQ IN
-  one18: 16.40,  // Math Lab: giant 18" pie slams down -> 254 SQ IN
-  diff: 19.30,   // Math Lab: 12" pies slide INTO 18" -> glowing +28 SQ IN ring!
-  slices: 21.68, // Math Lab: 2 extra glowing bonus slices pop & spin!
+  area: 9.66,    // Pizzeria: sunlit menu flips to AREA = pi * r^2 -> chef MCU
+  two12: 12.69,  // Pizzeria: close-up on two 12" pies -> 226 SQ IN badge
+  one18: 16.40,  // Pizzeria: close-up on giant 18" pie -> 254 SQ IN badge
+  diff: 19.30,   // Pizzeria: overhead CU — 12" pies slide over 18" -> +28 SQ IN ring!
+  slices: 21.68, // Pizzeria: close-up on 2 spinning pepperoni bonus slices!
   ask: 24.42,    // Pizzeria: ultra-tight YES or NO? -> whip straight into "Because..." loop!
 };
 
