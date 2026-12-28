@@ -6,7 +6,7 @@ on:
       look:
         description: 'Lighting tier (lite or full)'
         required: false
-        default: 'lite'
+        default: 'full'
         type: choice
         options:
           - lite
@@ -86,7 +86,7 @@ jobs:
       - name: Render Remotion chunk ${{ matrix.chunk }} (frames ${{ matrix.start }}-${{ matrix.end }})
         working-directory: animated-shorts-kit/code
         env:
-          REMOTION_LOOK: ${{ github.event.inputs.look || 'lite' }}
+          REMOTION_LOOK: ${{ github.event.inputs.look || 'full' }}
         run: |
           mkdir -p out
           COMP="${{ github.event.inputs.resolution || 'Video' }}"
@@ -180,7 +180,7 @@ jobs:
           if [ ! -f DOWNLOADS.md ]; then
             echo "# Rendered Video Downloads" > DOWNLOADS.md
           fi
-          LINE="- **11_pizza_math_v1.mp4** — Why an 18\" Pizza Beats Two 12\" Pizzas (\$18 Area Trap, 28s, sunlit pizzeria): $URL"
+          LINE="- **11_pizza_math_v1.mp4** — Why an 18\" Pizza Beats Two 12\" Pizzas (\$18 Area Trap, 28s, sunlit street pizza stand, Full light): $URL"
           if ! grep -q "11_pizza_math_v1.mp4" DOWNLOADS.md; then
             echo "" >> DOWNLOADS.md
             echo "$LINE" >> DOWNLOADS.md

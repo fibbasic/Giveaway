@@ -1,14 +1,16 @@
-// Solid bounding boxes for the single sunlit Artisan Pizzeria in 11_pizza_math
+// Solid bounding boxes for framing & logic checks in 11_pizza_math (reusing the kit's downtown street world!)
+import {townSolids} from '../../engine/kits/downtown/townData';
+
 type Box = [number, number, number, number, number, number, string];
 
-// Waist-height 0.62m pizzeria counter (characters' chins sit at 0.84m, eyes at 1.11m -> 0 occlusion!)
-export const COUNTER_SOLID: Box = [-1.9, 1.9, 0, 0.62, 1.65, 2.55, 'pizza counter'];
-export const PIZZERIA_BACK: Box = [-9.0, 9.0, 0, 5.6, -1.75, -1.35, 'pizzeria back wall'];
+// Waist-height 0.68m sidewalk pizza stand counter placed cleanly in front of grocery awning (awning ends z=5.16).
+// Character chins sit at y=0.84m, eyes at y=1.11m -> 100% unobstructed face & smirk framing!
+export const COUNTER_SOLID: Box = [-1.80, 1.80, 0, 0.68, 6.30, 7.20, 'pizza counter'];
+export const MENU_SOLID: Box = [-1.95, 1.95, 2.00, 3.30, 5.52, 5.78, 'pizza menu board'];
 
-// Pizzeria dining booths kept cleanly on side wings (center hero zone x=-2.7..+2.7 wide open!)
-export const BOOTH_L: Box = [-8.2, -3.1, 0, 1.65, 0.2, 4.4, 'left pizzeria booths'];
-export const BOOTH_R: Box = [3.1, 8.2, 0, 1.65, 0.2, 4.4, 'right pizzeria booths'];
-
-export const SOLIDS: Box[] = [COUNTER_SOLID, PIZZERIA_BACK, BOOTH_L, BOOTH_R];
-export const LOGIC_SOLIDS: Box[] = [COUNTER_SOLID, PIZZERIA_BACK, BOOTH_L, BOOTH_R];
+export const SOLIDS: Box[] = [...townSolids(), COUNTER_SOLID, MENU_SOLID];
+export const LOGIC_SOLIDS: Box[] = [
+  ...townSolids().filter((b) => b[2] < 1.0 && !b[6].startsWith('far car')),
+  COUNTER_SOLID,
+];
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [];
