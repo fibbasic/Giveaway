@@ -22,3 +22,5 @@ Links are added automatically after each GitHub Actions render finishes.
 - **10_popcorn_trap_v1.mp4** — Why Movie Theater Popcorn Costs $12 (31s, dual-location): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/10_popcorn_trap_v1.mp4
 
 - **11_pizza_math_v1.mp4** — Why an 18" Pizza Beats Two 12" Pizzas ($18 Area Trap, 28s, dual-location): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/11_pizza_math_v1.mp4
+
+- **12_fake_ticket_v1.mp4** — He Put a Fake Parking Ticket on His Own Car Every Morning (42.27s, golden-hour cobblestone street, boxy 1984 cars, $500 steel boot, mastered 2026 audio, Full light): https://github.com/fibbasic/Giveaway/releases/download/rendered-videos/12_fake_ticket_v1.mp4
