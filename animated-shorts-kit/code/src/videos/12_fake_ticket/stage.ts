@@ -22,15 +22,15 @@ export type Stage = {
   nStoryCars: number;
 };
 
-const HERO_AT_WIPER: [number, number, number] = [-0.45, 0, 10.68];
-const HERO_LEAVE: [number, number, number] = [-2.15, 0, 10.68];
-const TICKET_WORLD: [number, number, number] = [0.63, 1.07, 9.68];
-const BOOT_WORLD: [number, number, number] = [1.28, 0.35, 10.37];
-const ROOKIE_STOP: [number, number, number] = [1.55, 0, 10.72];
-const ROOKIE_AWNING: [number, number, number] = [0.10, 0, 5.75];
-const AWNING_SLIP_WORLD: [number, number, number] = [0.38, 1.15, 6.22];
-const COP_AT_BOOT: [number, number, number] = [1.68, 0, 10.68];
-const HERO_AT_BOOT: [number, number, number] = [-0.05, 0, 10.72];
+const HERO_AT_WIPER: [number, number, number] = [0.55, 0, 7.25];
+const HERO_LEAVE: [number, number, number] = [-1.45, 0, 7.22];
+const TICKET_WORLD: [number, number, number] = [0.63, 1.07, 9.22];
+const BOOT_WORLD: [number, number, number] = [1.28, 0.35, 8.53];
+const ROOKIE_STOP: [number, number, number] = [1.40, 0, 7.22];
+const ROOKIE_AWNING: [number, number, number] = [0.15, 0, 5.75];
+const AWNING_SLIP_WORLD: [number, number, number] = [0.40, 1.16, 6.20];
+const COP_AT_BOOT: [number, number, number] = [1.65, 0, 7.22];
+const HERO_AT_BOOT: [number, number, number] = [-0.45, 0, 7.22];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * Math.max(0, Math.min(1, t));
 const sm = (t: number) => {
@@ -45,7 +45,9 @@ export function stage(f: number): Stage {
   const P: PersonP[] = [];
   const K: CarP[] = [];
 
-  // Keep cobblestone center lane completely clear so no passing car ever blocks the camera!
+  // Subtle passing 1984 boxy car on the far lane (completely clear of all sidewalk cameras!)
+  K.push({p: [28 - ((t * 4.2) % 56), 0, 14.4], ry: Math.PI, col: '#8d7c46', spin: t * 8});
+
   // Distant calm sidewalk pedestrians well clear of the hero block
   P.push(
     {who: 'shopper2', p: [-18 + t * 0.42, 0, 5.2], act: 'walk', expr: 'neutral', bg: true, pace: 0.72},
@@ -89,10 +91,10 @@ export function stage(f: number): Stage {
     }
 
     case 'june83': {
-      // "Same faded date: June 1983." — macro rests cleanly on windshield ticket; hero waits beside driver door
+      // "Same faded date: June 1983." — macro rests cleanly on windshield ticket; hero waits casually on sidewalk
       P.push({
         who: 'youngman',
-        p: [-0.85, 0, 10.68],
+        p: [-0.85, 0, 7.25],
         act: 'idle',
         expr: 'smug',
         gaze: TICKET_WORLD,
@@ -102,10 +104,10 @@ export function stage(f: number): Stage {
 
     case 'years': {
       // "Meter maids never wrote a second ticket—so for two whole years, he paid zero dollars."
-      const passX = lerp(-2.6, 2.4, sm(lf / Math.max(1, 165)));
+      const passX = lerp(-2.6, 2.0, sm(lf / Math.max(1, 165)));
       P.push({
         who: 'shopper',
-        p: [passX, 0, 10.72],
+        p: [passX, 0, 7.15],
         act: 'walk',
         expr: 'neutral',
         dir: 1,
