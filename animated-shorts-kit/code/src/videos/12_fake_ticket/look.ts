@@ -12,12 +12,12 @@ export const TOD: [number, Tod][] = [
 
 export const INTERIOR = {
   shots: ['awning'],
-  centre: [0.0, 7.6] as [number, number],
-  pool: [0.0, 0.9, 8.6] as [number, number, number],
-  lamp: [0.0, 3.3, 6.2] as [number, number, number],
-  lampPt: [0.0, 2.3, 6.8] as [number, number, number],
-  cool: [-3.2, 2.2, 10.2] as [number, number, number],
-  warm: [1.8, 2.6, 6.6] as [number, number, number],
+  centre: [0.2, 6.0] as [number, number],
+  pool: [0.2, 0.9, 5.9] as [number, number, number],
+  lamp: [0.2, 2.38, 6.2] as [number, number, number],
+  lampPt: [0.2, 1.9, 6.3] as [number, number, number],
+  cool: [-2.2, 2.0, 7.4] as [number, number, number],
+  warm: [1.5, 2.1, 6.2] as [number, number, number],
 };
 
 export const MOOD = (_f: number) => 0;

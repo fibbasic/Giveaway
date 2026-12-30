@@ -10,92 +10,92 @@ import {T} from '../../engine/core/clock';
 import {SHOT_REAL as R} from './timeline';
 
 export const PROPS: Props = {
-  herocar: [[0.0, 0.85, 9.45], [2.05, 0.82, 0.96]],
-  streetrow: [[-1.6, 1.1, 9.45], [4.6, 1.4, 2.2]],
-  ticket: [[0.64, 1.07, 9.66], [0.24, 0.24, 0.22]],
-  awningSlip: [[0.68, 1.38, 7.62], [0.30, 0.34, 0.22]],
-  boot: [[1.28, 0.35, 10.37], [0.46, 0.42, 0.32]],
-  verdict: [[0.45, 1.60, 8.95], [1.65, 1.25, 0.65]],
+  herocar: [[0.45, 0.85, 9.65], [0.95, 0.55, 0.55]],
+  rookiecar: [[0.75, 0.88, 9.65], [0.95, 0.55, 0.60]],
+  ticket: [[0.63, 1.07, 9.68], [0.24, 0.22, 0.18]],
+  awningSlip: [[0.38, 1.15, 6.22], [0.24, 0.28, 0.16]],
+  boot: [[1.28, 0.35, 10.37], [0.40, 0.36, 0.26]],
+  verdict: [[0.82, 1.92, 10.68], [0.78, 0.24, 0.10]],
 };
 
 export const TAKES: Take[] = [
-  // 0.00 - 6.00: Golden-hour cobblestone establishing two-subject frame -> smooth dolly onto sedan & wiper ticket
+  // 0.00 - 6.00: Clear street-side establishing two-shot (youngman + beige 1984 sedan) -> smooth dolly onto wiper ticket
   {
     name: 'hook',
-    why: 'golden-hour cobblestone street hook revealing hero youngman beside his sage-beige 1984 sedan',
+    why: 'unobstructed golden-hour cobblestone street hook with hero standing street-side beside his beige 1984 sedan',
     keys: [
-      K(R.hook, ['youngman', 'prop:herocar'], 'WS', 22, 8, 44, {push: 1.06, settle: [0.05, 0.30]}),
-      K(T('hook', 'fake'), 'prop:ticket', 'MS', 32, 16, 36, {move: 'dolly', lead: 0.22, dur: 0.78, push: 1.08}),
+      K(R.hook, ['youngman', 'prop:herocar'], 'FS', 20, 8, 52, {push: 1.05, settle: [0.04, 0.28]}),
+      K(T('hook', 'fake'), 'prop:ticket', 'MS', 34, 10, 36, {move: 'dolly', lead: 0.22, dur: 0.78, push: 1.07}),
     ],
   },
 
-  // 6.00 - 10.65: Hero MCU smugly beside car -> gentle pan onto orange slip
+  // 6.00 - 10.65: Unobstructed hero MCU right beside car -> gentle pan onto faded orange slip
   {
     name: 'dash',
-    why: 'calm hero close-up next to the beige sedan transitioning onto the orange slip',
+    why: 'clear hero close-up standing street-side next to the beige sedan transitioning onto the orange slip',
     keys: [
-      K(R.dash, 'youngman', 'MCU', 14, 4, 38, {push: 1.06, settle: [0.04, 0.24]}),
-      K(T('dash', 'coffee'), 'prop:ticket', 'CU', 28, 14, 34, {move: 'pan', lead: 0.20, dur: 0.65, push: 1.07}),
+      K(R.dash, 'youngman', 'MCU', 14, 4, 40, {push: 1.06, settle: [0.04, 0.24]}),
+      K(T('dash', 'coffee'), 'prop:ticket', 'CU', 32, 10, 36, {move: 'pan', lead: 0.20, dur: 0.65, push: 1.07}),
     ],
   },
 
   // 10.65 - 14.10: Crisp macro push-in directly onto the faded orange JUNE 1983 slip!
   {
     name: 'june83',
-    why: 'macro close-up directly onto the weathered orange JUNE 1983 ticket tucked under the wiper',
+    why: 'unobstructed macro close-up onto the weathered orange JUNE 1983 ticket tucked under the wiper',
     keys: [
-      K(R.june83, 'prop:ticket', 'CU', 62, 18, 32, {ecu: true, push: 1.12, settle: [0.04, 0.25]}),
+      K(R.june83, 'prop:ticket', 'CU', 38, 12, 34, {ecu: true, push: 1.10, settle: [0.04, 0.24]}),
     ],
   },
 
-  // 14.10 - 19.90: Wide street drift showing meter maid walking past the decoy row
+  // 14.10 - 19.90: Clear street-side tracking shot following meter maid past the beige sedan -> hero waving
   {
     name: 'years',
-    why: 'golden-hour wide shot showing meter maid walking right past the boxy 1984 car row',
+    why: 'unobstructed cobblestone lane tracking shot following meter maid walking right past the decoy sedan',
     keys: [
-      K(R.years, 'prop:streetrow', 'WS', 36, 12, 46, {occOK: true, push: 1.05, settle: [0.05, 0.28]}),
-      K(T('years', 'zero'), 'shopper', 'MS', 20, 6, 40, {move: 'pan', lead: 0.22, dur: 0.72, push: 1.06}),
+      K(R.years, 'shopper', 'MS', 18, 5, 42, {push: 1.05, settle: [0.04, 0.24]}),
+      K(T('years', 'zero'), 'youngman', 'MCU', 14, 4, 40, {move: 'pan', lead: 0.20, dur: 0.68, push: 1.06}),
     ],
   },
 
-  // 19.90 - 24.90: Lateral tracking pan following the brand-new rookie down the cobblestone block
+  // 19.90 - 24.90: Lateral tracking pan following the brand-new rookie down the open street side to his bumper
   {
     name: 'rookie',
-    why: 'smooth tracking shot following the brand-new rookie walking down the sidewalk to his bumper',
+    why: 'clear tracking shot following the brand-new rookie straight to the hero sedan bumper',
     keys: [
-      K(R.rookie, 'youngwoman', 'MS', -18, 6, 40, {push: 1.06, settle: [0.04, 0.24]}),
-      K(T('rookie', 'stopped'), ['youngwoman', 'prop:herocar'], 'MS', 24, 10, 42, {move: 'dolly', lead: 0.22, dur: 0.76, push: 1.08}),
+      K(R.rookie, 'youngwoman', 'MS', -16, 5, 42, {push: 1.06, settle: [0.04, 0.24]}),
+      K(T('rookie', 'stopped'), ['youngwoman', 'prop:rookiecar'], 'FS', 20, 8, 48, {move: 'dolly', lead: 0.22, dur: 0.76, push: 1.06}),
     ],
   },
 
-  // 24.90 - 30.20: Moody APOTHECARY awning shadow pool — rookie flips the orange slip over!
+  // 24.90 - 30.20: Clear sidewalk camera (z=7.65..7.70, ZERO cars between lens and rookie!) under APOTHECARY awning
   {
     name: 'awning',
-    why: 'low tense push-in under the awning shadow as rookie flips the orange ticket over to reveal FAKE!',
+    why: 'unobstructed sidewalk camera under the APOTHECARY awning shadow revealing the flipped FAKE! slip',
     keys: [
-      K(R.awning, 'youngwoman', 'MCU', 12, 2, 36, {push: 1.07, settle: [0.04, 0.24]}),
-      K(T('awning', 'flipped'), 'prop:awningSlip', 'CU', 6, 4, 34, {move: 'dolly', lead: 0.16, dur: 0.56, push: 1.12}),
+      K(R.awning, 'youngwoman', 'MCU', 10, 2, 42, {push: 1.06, settle: [0.04, 0.24]}),
+      K(T('awning', 'flipped'), 'prop:awningSlip', 'CU', 6, 3, 38, {move: 'dolly', lead: 0.16, dur: 0.56, push: 1.10}),
     ],
   },
 
-  // 30.20 - 34.00: Crisp 5 PM golden-hour cut — hero strolls back humming and freezes!
+  // 30.20 - 34.00: Crisp 5 PM golden-hour cut — hero strolls back clear in street lane and freezes facing cop!
   {
     name: 'fivepm',
-    why: 'crisp 5 PM return shot tracking the hero whistling back until he freezes at the boot',
+    why: 'unobstructed 5 PM return shot tracking the hero whistling back until he freezes at the boot',
     keys: [
-      K(R.fivepm, 'youngman', 'MS', -12, 5, 42, {push: 1.05, settle: [0.04, 0.24]}),
-      K(T('fivepm', 'froze'), ['youngman', 'cop'], 'WS', 14, 7, 44, {move: 'pan', lead: 0.18, dur: 0.55, push: 1.07}),
+      K(R.fivepm, 'youngman', 'MS', -10, 5, 42, {push: 1.05, settle: [0.04, 0.24]}),
+      K(T('fivepm', 'froze'), ['youngman', 'cop'], 'FS', 8, 6, 54, {move: 'pan', lead: 0.18, dur: 0.55, push: 1.06}),
     ],
   },
 
-  // 34.00 - 42.27: Dramatic low reveal onto chunky yellow/red $500 steel boot + final question badge
+  // 34.00 - 42.27: Dramatic low reveal onto chunky yellow/red $500 steel boot + clear final question badge
   {
     name: 'boot',
-    why: 'low dramatic push onto the chunky $500 steel wheel boot then pulling back for the final viewer question',
+    why: 'unobstructed low push onto the chunky $500 steel wheel boot then clear pull-back for the final verdict badge',
     keys: [
-      K(R.boot, 'prop:ticket', 'MS', 40, 14, 36, {push: 1.06, settle: [0.04, 0.24]}),
-      K(T('boot', 'next'), 'prop:boot', 'CU', 12, 6, 34, {move: 'dolly', lead: 0.18, dur: 0.62, push: 1.12}),
-      K(T('boot', 'Smart'), ['youngman', 'cop', 'prop:verdict'], 'WS', 16, 8, 46, {move: 'arc', lead: 0.20, dur: 0.68, push: 1.04}),
+      K(R.boot, 'prop:ticket', 'MS', 34, 10, 36, {push: 1.06, settle: [0.04, 0.24]}),
+      K(T('boot', 'next'), 'prop:boot', 'CU', 12, 6, 34, {move: 'dolly', lead: 0.18, dur: 0.62, push: 1.10}),
+      K(T('boot', 'Smart'), ['youngman', 'cop', 'prop:verdict'], 'FS', 8, 6, 54, {move: 'arc', lead: 0.20, dur: 0.68, push: 1.04}),
     ],
   },
 ];

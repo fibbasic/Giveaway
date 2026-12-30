@@ -757,10 +757,10 @@ export const SetBefore: React.FC<P> = ({f, st, tod}) => {
     </group>
   ) : null;
 
-  // Floating flipped slip held cleanly in front of rookie during awning shadow reveal (26.55 - 30.20s)
+  // Floating flipped slip held cleanly in front of rookie under APOTHECARY awning shadow (26.55 - 30.20s)
   const awningSlip = inAwningHand ? (
     <group
-      position={[0.68, 1.38 + Math.sin((t - 26.55) * 2.2) * 0.02, 7.62]}
+      position={[0.38, 1.15 + Math.sin((t - 26.55) * 2.2) * 0.02, 6.22]}
       rotation={[0, flipProgress * Math.PI, -0.05]}
     >
       <mesh>
@@ -947,12 +947,12 @@ export const SetBefore: React.FC<P> = ({f, st, tod}) => {
       <BoxySedan84 position={[6.8, 0, 9.45]} ry={0} color="#8c3e2e" mats={mats} />
       <BoxySedan84 position={[11.6, 0, 9.45]} ry={0} color="#5d8094" mats={mats} />
 
-      {/* Far-side opposite curb row */}
-      <BoxySedan84 position={[-8.2, 0, 16.95]} ry={Math.PI} color="#5d8094" mats={mats} />
-      <BoxySedan84 position={[-3.2, 0, 16.95]} ry={Math.PI} color="#8c3e2e" mats={mats} />
-      <BoxySedan84 position={[1.9, 0, 16.95]} ry={Math.PI} color="#8d7c46" mats={mats} />
-      <BoxySedan84 position={[7.0, 0, 16.95]} ry={Math.PI} color="#8c8a72" mats={mats} />
-      <BoxySedan84 position={[12.1, 0, 16.95]} ry={Math.PI} color="#c4ba9b" mats={mats} />
+      {/* Far-side opposite curb row (tucked flush against far curb z=17.30 for generous street camera clearance) */}
+      <BoxySedan84 position={[-8.2, 0, 17.30]} ry={Math.PI} color="#5d8094" mats={mats} />
+      <BoxySedan84 position={[-3.2, 0, 17.30]} ry={Math.PI} color="#8c3e2e" mats={mats} />
+      <BoxySedan84 position={[1.9, 0, 17.30]} ry={Math.PI} color="#8d7c46" mats={mats} />
+      <BoxySedan84 position={[7.0, 0, 17.30]} ry={Math.PI} color="#8c8a72" mats={mats} />
+      <BoxySedan84 position={[12.1, 0, 17.30]} ry={Math.PI} color="#c4ba9b" mats={mats} />
 
       {/* Moving far-lane boxy cars passed from stage.ts */}
       {st.cars.map((c, i) => (
@@ -964,7 +964,7 @@ export const SetBefore: React.FC<P> = ({f, st, tod}) => {
 
       {/* Clean final SMART MOVE? | OR | DESERVED $500? badge */}
       {showVerdict && verdictPop > 0.02 && (
-        <mesh position={[0.45, 2.08, 8.9]} scale={[verdictPop * 1.92, verdictPop * 0.47, 1]} renderOrder={5}>
+        <mesh position={[0.82, 1.92, 10.68]} scale={[verdictPop * 1.56, verdictPop * 0.39, 1]} renderOrder={5}>
           <planeGeometry args={[1, 1]} />
           <meshBasicMaterial map={tex.verdictBadge} />
         </mesh>

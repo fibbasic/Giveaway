@@ -22,13 +22,15 @@ export type Stage = {
   nStoryCars: number;
 };
 
-const HERO_AT_WIPER: [number, number, number] = [0.68, 0, 7.62];
-const HERO_LEAVE_X = -3.8;
-const TICKET_WORLD: [number, number, number] = [0.64, 1.07, 9.66];
-const BOOT_WORLD: [number, number, number] = [1.28, 0.35, 10.35];
-const ROOKIE_STOP: [number, number, number] = [1.18, 0, 7.56];
-const ROOKIE_AWNING: [number, number, number] = [0.55, 0, 7.18];
-const COP_AT_BOOT: [number, number, number] = [2.42, 0, 7.58];
+const HERO_AT_WIPER: [number, number, number] = [-0.45, 0, 10.68];
+const HERO_LEAVE: [number, number, number] = [-2.15, 0, 10.68];
+const TICKET_WORLD: [number, number, number] = [0.63, 1.07, 9.68];
+const BOOT_WORLD: [number, number, number] = [1.28, 0.35, 10.37];
+const ROOKIE_STOP: [number, number, number] = [1.55, 0, 10.72];
+const ROOKIE_AWNING: [number, number, number] = [0.10, 0, 5.75];
+const AWNING_SLIP_WORLD: [number, number, number] = [0.38, 1.15, 6.22];
+const COP_AT_BOOT: [number, number, number] = [1.68, 0, 10.68];
+const HERO_AT_BOOT: [number, number, number] = [-0.05, 0, 10.72];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * Math.max(0, Math.min(1, t));
 const sm = (t: number) => {
@@ -43,10 +45,8 @@ export function stage(f: number): Stage {
   const P: PersonP[] = [];
   const K: CarP[] = [];
 
-  // Subtle passing 1984 boxy car on the far lane (x moving east -> west)
-  K.push({p: [28 - ((t * 4.2) % 56), 0, 14.4], ry: Math.PI, col: '#8d7c46', spin: t * 8});
-
-  // Calm distant background pedestrians well clear of hero frame
+  // Keep cobblestone center lane completely clear so no passing car ever blocks the camera!
+  // Distant calm sidewalk pedestrians well clear of the hero block
   P.push(
     {who: 'shopper2', p: [-18 + t * 0.42, 0, 5.2], act: 'walk', expr: 'neutral', bg: true, pace: 0.72},
     {who: 'baker', p: [17 - t * 0.35, 0, 5.3], act: 'walk', expr: 'happy', dir: -1, bg: true, pace: 0.65},
@@ -89,10 +89,10 @@ export function stage(f: number): Stage {
     }
 
     case 'june83': {
-      // "Same faded date: June 1983." — macro rests cleanly on windshield ticket; hero waits casually behind
+      // "Same faded date: June 1983." — macro rests cleanly on windshield ticket; hero waits beside driver door
       P.push({
         who: 'youngman',
-        p: [-0.95, 0, 7.55],
+        p: [-0.85, 0, 10.68],
         act: 'idle',
         expr: 'smug',
         gaze: TICKET_WORLD,
@@ -102,10 +102,10 @@ export function stage(f: number): Stage {
 
     case 'years': {
       // "Meter maids never wrote a second ticket—so for two whole years, he paid zero dollars."
-      const passX = lerp(-6.2, 5.8, sm(lf / Math.max(1, 165)));
+      const passX = lerp(-2.6, 2.4, sm(lf / Math.max(1, 165)));
       P.push({
         who: 'shopper',
-        p: [passX, 0, 7.25],
+        p: [passX, 0, 10.72],
         act: 'walk',
         expr: 'neutral',
         dir: 1,
@@ -114,7 +114,7 @@ export function stage(f: number): Stage {
       });
       P.push({
         who: 'youngman',
-        p: [HERO_LEAVE_X, 0, 6.2],
+        p: HERO_LEAVE,
         act: 'wave',
         expr: 'smug',
         gaze: 'cam',
@@ -127,7 +127,7 @@ export function stage(f: number): Stage {
       // "Then a brand-new rookie walked down the block… and stopped right beside his bumper."
       const wStopped = W('rookie', 'stopped');
       const walkK = sm(lf / Math.max(1, wStopped + 8));
-      const rx = lerp(5.4, ROOKIE_STOP[0], walkK);
+      const rx = lerp(4.2, ROOKIE_STOP[0], walkK);
       P.push({
         who: 'youngwoman',
         p: [rx, 0, ROOKIE_STOP[2]],
@@ -147,20 +147,16 @@ export function stage(f: number): Stage {
       // "Under the awning shadow, she picked up the faded orange slip… and flipped it over."
       const wPicked = W('awning', 'picked');
       const wFlipped = W('awning', 'flipped');
-      const k = sm(lf / 22);
-      const rx = lerp(ROOKIE_STOP[0], ROOKIE_AWNING[0], k);
-      const rz = lerp(ROOKIE_STOP[2], ROOKIE_AWNING[2], k);
       P.push({
         who: 'youngwoman',
-        p: [rx, 0, rz],
+        p: ROOKIE_AWNING,
         ...seq(lf, [
-          [0, 'walk', 'neutral'],
-          [22, 'think', 'neutral'],
+          [0, 'think', 'neutral'],
           [wPicked, 'present', 'surprised'],
           [wFlipped, 'point', 'smirk'],
         ]),
-        dir: -1,
-        gaze: TICKET_WORLD,
+        dir: 1,
+        gaze: lf < wPicked ? 'cam' : AWNING_SLIP_WORLD,
       });
       clock = 11.4;
       break;
@@ -170,10 +166,10 @@ export function stage(f: number): Stage {
       // "He walked back at five o'clock humming a song… and froze."
       const wFroze = W('fivepm', 'froze');
       const k = sm(lf / Math.max(1, wFroze));
-      const hx = lerp(-3.6, -0.35, k);
+      const hx = lerp(-2.9, HERO_AT_BOOT[0], k);
       P.push({
         who: 'youngman',
-        p: [hx, 0, 7.62],
+        p: [hx, 0, HERO_AT_BOOT[2]],
         ...seq(lf, [
           [0, 'walk', 'happy'],
           [wFroze, 'idle', 'surprised'],
@@ -187,7 +183,7 @@ export function stage(f: number): Stage {
         p: COP_AT_BOOT,
         act: 'cross',
         expr: 'smug',
-        gaze: [-0.35, 0, 7.62],
+        gaze: HERO_AT_BOOT,
       });
       clock = 5.0; // 5:00 PM!
       break;
@@ -199,7 +195,7 @@ export function stage(f: number): Stage {
       const wDeserved = W('boot', 'deserved');
       P.push({
         who: 'youngman',
-        p: [-0.35, 0, 7.62],
+        p: HERO_AT_BOOT,
         ...seq(lf, [
           [0, 'slump', 'worried'],
           [wSmart, 'shrug', 'worried'],
